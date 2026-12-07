@@ -1,0 +1,11 @@
+# Hash'li JSON/JSONL girdileri ve raporları: bütün dizinlerde mevcut baytları koru.
+*.json -text
+*.jsonl -text
+
+# Kaynaklar ve Markdown belgeleri de ham dosya hash'lerine girer.
+# Mevcut CRLF/LF biçimini koru; metin diff'i açık kalır, toplu dönüşüm yapılmaz.
+*.py -text
+*.md -text
+
+# PDF dosyalarında metin dönüşümü, satır bazlı diff ve merge uygulanmaz.
+*.pdf binary

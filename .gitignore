@@ -1,0 +1,40 @@
+# Python ve sanal ortamlar
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Gizli dosyalar ve yerel ortam; paylaşılabilir örneği koru
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Loglar, işletim sistemi ve IDE kalıntıları
+*.log
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Geçici deney önbellekleri ve eski tek blok denemeleri
+artifacts/**/cache/
+reports/**/cache/
+artifacts/evren-timeout-*/
+artifacts/evren-short-request-*/
+artifacts/p6-b5-*/
+
+# Referansın hash'li girdisi ve script bağımlılığı olan ayrıştırılmış makaleyi koru
+!artifacts/p6-b5-reeval-20261128/
+artifacts/p6-b5-reeval-20261128/*
+!artifacts/p6-b5-reeval-20261128/parsed-paper.json
+
+# Yerel örnek PDF: test girdisi değil; dağıtım izni teyit edilmeden paylaşılmaz
+/sample_paper.pdf
