@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1",
+  "project_id": "multihop-rerank-example",
+  "version": 1,
+  "language": "tr",
+  "title": null,
+  "problem": null,
+  "source_text": "# Çok adımlı sorular için yeniden sıralama destekli RAG\n\nBu proje, çok adımlı sorular için ilgili kanıt parçalarının\ngetirilmesini iyileştirmeyi amaçlar.\n\nBelgeler 256 tokenlık parçalara ayrılır. Sorgu ve parçalar aynı\nembedding modeliyle temsil edilir. Cosine similarity kullanılarak\nilk 20 parça getirilir; bge-reranker-large ile yeniden sıralanarak\nson top-K parça seçilir.\n\nHipotez: Aynı aday havuzu ve aynı K değeri kullanıldığında,\nyeniden sıralama eklemek yalnızca embedding benzerliğiyle\nsıralamaya göre ilgili kanıtların getirilme başarısını artırır.\n\nKatkı iddiası: Bu proje, çok adımlı sorularda önce embedding\nbenzerliğiyle 20 aday getiren, ardından yeniden sıralamayla\ntop-K kanıt seçen iki aşamalı bir retrieval yaklaşımı sunar.",
+  "raw_text_hash": "b913478ae7d7e44a3203fda283887a3d407b53d62974bd3afc174ffb1af922cb",
+  "units": [
+    {
+      "id": "H01",
+      "type": "hypothesis",
+      "text": "Aynı aday havuzu ve aynı K değeri kullanıldığında,\nyeniden sıralama eklemek yalnızca embedding benzerliğiyle\nsıralamaya göre ilgili kanıtların getirilme başarısını artırır.",
+      "span": {
+        "start": 387,
+        "end": 559
+      },
+      "origin": "explicit"
+    },
+    {
+      "id": "C01",
+      "type": "contribution_claim",
+      "text": "Bu proje, çok adımlı sorularda önce embedding\nbenzerliğiyle 20 aday getiren, ardından yeniden sıralamayla\ntop-K kanıt seçen iki aşamalı bir retrieval yaklaşımı sunar.",
+      "span": {
+        "start": 576,
+        "end": 742
+      },
+      "origin": "explicit"
+    }
+  ],
+  "status": "draft",
+  "created_at": "2026-12-02T20:02:18.303708Z",
+  "approved_at": null
+}

@@ -12,7 +12,7 @@ def build_project(
 ) -> ResearchProject:
 
     normalized_text = normalize_text(source_text)
-    text_hash = sha256_hex(normalized_text)# modelde kullanılan normalize edilmiş metni hashsler.
+    text_hash = sha256_hex(normalized_text)# modelde kullanılan normalize edilmiş metni hashler.
     # text.utils.py içindeki funcları kullanarak normalize edip hashledik.
 
     return ResearchProject(

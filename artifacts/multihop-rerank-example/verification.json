@@ -1,0 +1,38 @@
+{
+  "project_file": "artifacts/multihop-rerank-example/project.json",
+  "source_file": "examples/multihop-rerank-project.md",
+  "source_file_unchanged": true,
+  "full_normalized_source_matches": true,
+  "research_project_reload_passed": true,
+  "round_trip_equal": true,
+  "status": "draft",
+  "approved_at": null,
+  "source_length_code_points": 742,
+  "units": [
+    {
+      "id": "H01",
+      "type": "hypothesis",
+      "text": "Aynı aday havuzu ve aynı K değeri kullanıldığında,\nyeniden sıralama eklemek yalnızca embedding benzerliğiyle\nsıralamaya göre ilgili kanıtların getirilme başarısını artırır.",
+      "span": {
+        "start": 387,
+        "end": 559
+      },
+      "origin": "explicit",
+      "source_slice_matches": true
+    },
+    {
+      "id": "C01",
+      "type": "contribution_claim",
+      "text": "Bu proje, çok adımlı sorularda önce embedding\nbenzerliğiyle 20 aday getiren, ardından yeniden sıralamayla\ntop-K kanıt seçen iki aşamalı bir retrieval yaklaşımı sunar.",
+      "span": {
+        "start": 576,
+        "end": 742
+      },
+      "origin": "explicit",
+      "source_slice_matches": true
+    }
+  ],
+  "stored_raw_text_hash": "b913478ae7d7e44a3203fda283887a3d407b53d62974bd3afc174ffb1af922cb",
+  "computed_raw_text_hash": "b913478ae7d7e44a3203fda283887a3d407b53d62974bd3afc174ffb1af922cb",
+  "source_hash_check_passed": true
+}

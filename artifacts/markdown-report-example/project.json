@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1",
+  "project_id": "cli-example",
+  "version": 1,
+  "language": "tr",
+  "title": null,
+  "problem": null,
+  "source_text": "Türkçe örnek hipotez.",
+  "raw_text_hash": "57dc933a85d515f5cc07ccee983d30ea0c301924cf2aa558ba3e8ac1c91bc67a",
+  "units": [
+    {
+      "id": "H01",
+      "type": "hypothesis",
+      "text": "Türkçe örnek hipotez.",
+      "span": null,
+      "origin": "inferred"
+    }
+  ],
+  "status": "draft",
+  "created_at": "2026-12-06T00:00:00Z",
+  "approved_at": null
+}

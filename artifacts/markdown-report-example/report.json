@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1",
+  "report_id": "rpt_033bc04aff92",
+  "project_id": "cli-example",
+  "project_version": 1,
+  "paper_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "taxonomy_version": "0.1",
+  "scope_statement": "Bu değerlendirme yalnızca incelenen makaleye göre yapılmıştır; araştırmanın genel özgünlüğü hakkında hüküm içermez.",
+  "results": [
+    {
+      "unit_id": "H01",
+      "rationale": "API'siz betik kontrolü için sabit örnek.",
+      "evidence": [
+        {
+          "block_id": "p2-b1",
+          "page": 2,
+          "section_path": [],
+          "quote": "İlk satır.\nİkinci satır: Hits@10.",
+          "quote_verified": true,
+          "match_type": "exact",
+          "match_score": 1.0,
+          "quote_start": null,
+          "quote_end": null,
+          "claim_id": "PC01",
+          "attribution": null
+        }
+      ],
+      "verification": "not_run",
+      "verification_note": null,
+      "second_pass": "not_run",
+      "notes": [],
+      "unit_type": "hypothesis",
+      "relation": "supports",
+      "setting_match": "unclear"
+    }
+  ],
+  "paper_coverage": null,
+  "stage_meta": [
+    {
+      "stage": "comparison",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "taxonomy_version": null,
+      "config_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pipeline_config": null,
+      "llm_calls": 0,
+      "cache_hits": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "latency_ms": 0,
+      "started_at": "2026-12-06T00:00:00Z"
+    }
+  ],
+  "created_at": "2026-12-06T00:00:00Z"
+}

@@ -526,3 +526,20 @@ Kurallar:
 
 Teslim: kod + test çıktısı + belirsiz bulduğun noktaların listesi.
 ```
+
+---
+
+## Bölüm 13 – Kararlar
+
+Bu bölüm önceki bölümlerle çelişirse önceliklidir.
+
+1. Kapsam yalnızca Bölüm 1–6 sözleşmeleridir. Bölüm 7–10, `IntegrityIssue`, gold, taksonomi, LLM DTO'ları, integrity ve kalıcı test dosyaları kapsam dışıdır. Kaynak belge, kullanıcının onayıyla kökteki `contracts-reference.md` dosyasıdır; kararlar da bu dosyaya eklenir.
+2. Paket `rcc`, src layout ve Python 3.11+ kullanır. Çalışma zamanı bağımlılıkları `pydantic>=2` ve metin tabanlı yerel PDF ayrıştırma için `docling>=2.150,<3` olur. PDF ayrıştırmada OCR, LLM ve claim çıkarımı kullanılmaz. Tüm modeller `ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)` kullanır; etiket aileleri ve `ABSENCE_LABELS` yalnızca `common.py` içinde tanımlanır.
+3. Normalizasyon dönüştürülmez, doğrulanır. `ResearchProject.source_text`, `PaperBlock.text` ve `Evidence.quote` ortak `NormalizedText` tipini kullanır; NFC olmayan veya `\r` içeren metin reddedilir. `source_text` ve blok `text` alanlarında baş/son boşlukları korunur; `strip()` sonrası boş metin reddedilir. Alıntı normalizasyon doğrulamasından sonra genel kurala göre strip edilir. Diğer string alanlar genel strip kuralına tabidir.
+4. `raw_text_hash`, saklanan `source_text` değerinin strip edilmemiş UTF-8 baytlarının SHA-256 hash'idir. Span ofsetleri aynı ham metni kullanır. `paper_id`, `raw_text_hash` ve `config_hash` biçimi `^[0-9a-f]{64}$` olur.
+5. Tüm datetime alanları ortak `UtcDatetime` tipini kullanır. Naive değerler reddedilir; timezone-aware değerler `astimezone(UTC)` ile UTC'ye çevrilir.
+6. `comparison.py` içindeki saf `compute_report_id(project_id, project_version, paper_id, config_hash)` fonksiyonu `"\x1f".join([project_id, str(project_version), paper_id, config_hash])` ifadesinin UTF-8 baytlarının SHA-256 hash'inden ilk 12 hex karakteri alıp `rpt_` öneki ekler. `report_id` hem `^rpt_[0-9a-f]{12}$` biçimini hem hesaplanan değeri sağlamalıdır.
+7. `config_hash` tüm pipeline konfigürasyonunun tek hash'idir. `ComparisonReport.stage_meta` en az bir kayıt içerir; tüm kayıtların `config_hash` değerleri aynıdır. Rapor kimliği `stage_meta[0].config_hash` ile doğrulanır.
+8. `scope_statement` isteğe bağlıdır; gönderilmezse `DEFAULT_SCOPE_STATEMENT` kullanılır: "Bu değerlendirme yalnızca incelenen makaleye göre yapılmıştır; araştırmanın genel özgünlüğü hakkında hüküm içermez." Boş string reddedilir.
+9. `match_score` için sayısal benzerlik eşiği tanımlanmaz. `exact` için skor zorunlu olarak `1.0`; `fuzzy` için zorunlu ve `0 < score < 1`; `none` için `None` veya `0 <= score < 1` olmalıdır. Benzerlik eşiğini pipeline konfigürasyonu belirler.
+10. `UnitComparison`, `unit_type` discriminator'ına sahip birleşik tiptir. R1–R5 model doğrulayıcılarında uygulanır. Her model için geçerli örnek, kalıcı dosya oluşturmayan geçici bir kontrolle doğrulanır.

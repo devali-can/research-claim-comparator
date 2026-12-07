@@ -1,0 +1,25 @@
+{
+  "extraction": {
+    "model": "qwen3.8-flash-next",
+    "settings": {
+      "thinking": false
+    },
+    "timeout": 600.0,
+    "schema_repair": "once-v1",
+    "prompt_schema_sha256": "4b835b3e4fb9ea7ee018b99780ca8f872ae0414546c65a22ec92dd0ce3c5e3ff"
+  },
+  "comparison": {
+    "model": "qwen3.8-flash-next",
+    "settings": {
+      "thinking": false,
+      "temperature": 0
+    },
+    "timeout": 600
+  },
+  "retrieval": {
+    "method": "dense",
+    "embedding_model": "qwen3-embedding-8b",
+    "top_k": 5
+  },
+  "taxonomy_version": "0.1.0"
+}

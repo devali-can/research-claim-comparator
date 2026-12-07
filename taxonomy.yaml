@@ -1,0 +1,120 @@
+version: "0.1.0"
+
+# Kaynak: contracts-reference.md §2, §6 ve §7; src/rcc/compator.py.
+# MVP, hipotezler için stance ve katkı iddiaları için novelty ailesini kullanır.
+# Örnekler etiketlerin anlamını gösteren varsayımsal vakalardır.
+#
+# R1: Yokluk dışı kararlarda en az bir doğrulanmış alıntı gerekir.
+# R2: mixed en az iki kanıt gerektirir; destekleyen ve çelişen kanıtlar gösterilir.
+# R3: Yokluk etiketlerinde (not_addressed, not_anticipated) setting_match null olur.
+# R4: second_pass yalnızca yokluk kararında confirmed olabilir.
+# R5: verification disputed ise verification_note gerekçeyi içerir; etiket korunur.
+#
+# MVP'de setting_match karar yönünden ayrı değerlendirilir. Önemli koşulların
+# eşleştiği doğrulanırsa same, açık bir fark varsa different, bilgi eksikse
+# unclear kullanılır. Yokluk kararı gerekçede incelenen aday kümesiyle sınırlanır.
+entries:
+  - name: supports
+    family: stance
+    definition: Makaledeki bulgu, proje hipotezinin öngördüğü sonucu destekler.
+    examples:
+      - Hipotez yeniden sıralamanın isabeti artıracağını öngörür. Makale, yeniden sıralama eklendiğinde isabetin arttığını bildirir.
+    counter_examples:
+      - Makale yeniden sıralayıcı kullandığını belirtir, ancak isabete etkisini bildirmez.
+
+  - name: contradicts
+    family: stance
+    definition: Makaledeki bulgu, proje hipotezinin öngördüğü sonuçla çelişir.
+    examples:
+      - Hipotez iki yöntemin aynı doğruluğa ulaştığını söyler. Makale aynı deneyde iki yöntem için farklı doğruluk değerleri bildirir.
+    counter_examples:
+      - Aday havuzlarının aynı olup olmadığının belirtilmemesi tek başına hipotezi çürütmez.
+
+  - name: mixed
+    family: stance
+    definition: Makalede hipotezi destekleyen ve hipotezle çelişen bulgular vardır. Her iki yön için kanıt gösterilir.
+    examples:
+      - Hipotez yeniden sıralamanın isabeti artıracağını öngörür. Bir bulgu ilk veri kümesinde artış, başka bir bulgu ikinci veri kümesinde düşüş bildirir.
+    counter_examples:
+      - İki bulgu da artış bildirir; birindeki deney koşullarının belirsizliği karşıt kanıt oluşturmaz.
+
+  - name: not_addressed
+    family: stance
+    definition: İncelenen adaylarda hipotezi değerlendirmeye yarayan kanıt bulunmamıştır.
+    examples:
+      - Hipotez doğrulukla ilgilidir. Verilen adaylar yalnızca veri toplama tarihlerini bildirir.
+    counter_examples:
+      - Bir aday, hipotezdeki karşılaştırmanın sonucunu bildirir ve sonuç hipotezle çelişir.
+
+  - name: anticipated
+    family: novelty
+    definition: Makalenin yöntemi veya bulguları, projede katkı olarak ileri sürülen özelliği karşılar.
+    examples:
+      - Projenin katkısı önce embedding ile aday getirmek, sonra yeniden sıralamaktır. Makale iki adımı bu sırayla uyguladığını bildirir.
+    counter_examples:
+      - Makale yalnızca ilk aşamayı kullanır.
+
+  - name: partially_anticipated
+    family: novelty
+    definition: Makalenin yöntemi veya bulguları, ileri sürülen katkının bir bölümünü karşılar.
+    examples:
+      - Proje aday getirme ile yeniden sıralamayı birleştirir. Makale adayları aynı yöntemle getirir ve tek aşamada seçer.
+    counter_examples:
+      - İleri sürülen katkının iki aşaması da makalede aynı düzenle birlikte uygulanmıştır.
+
+  - name: not_anticipated
+    family: novelty
+    definition: İncelenen adaylarda makalenin ileri sürülen katkıyı öncelediğine ilişkin kanıt bulunmamıştır.
+    examples:
+      - Katkı iki aşamalı bir arama yöntemidir. Adaylar yalnızca veri kümesindeki soru türlerinin sayılarını verir.
+    counter_examples:
+      - Adaylardan biri katkının bir bölümünü makalede uygulanan bir yöntem olarak belgelendirir.
+
+  - name: directly_addressed
+    family: coverage
+    definition: Makale projenin araştırma sorusunu doğrudan ele alır.
+    examples:
+      - Soru iki arama yönteminin isabetini karşılaştırır. Makale bu karşılaştırmanın sonucunu verir.
+    counter_examples: []
+
+  - name: partially_addressed
+    family: coverage
+    definition: Makale araştırma sorusunun bir bölümünü ele alır.
+    examples:
+      - Soru isabet ve süreyi birlikte sorar. Makale isabeti ölçer; süre hakkında bilgi vermez.
+    counter_examples: []
+
+  - name: not_addressed
+    family: coverage
+    definition: İncelenen kanıtlar projenin araştırma sorusunu ele almaz.
+    examples:
+      - Soru çalışma süresini sorar. İncelenen metinler yalnızca soru türlerini tanımlar.
+    counter_examples: []
+
+  - name: same
+    family: overlap
+    definition: Makalede kullanılan yöntem veya değerlendirme, proje biriminde belirtilenle aynıdır.
+    examples:
+      - Proje birimi ve makale aynı isabet ölçütünü aynı kesme değerinde hesaplar.
+    counter_examples: []
+
+  - name: partial_overlap
+    family: overlap
+    definition: Makaledeki yöntem veya değerlendirme ile proje biriminde belirtilen yaklaşım kısmen örtüşür.
+    examples:
+      - Her iki yöntem de aynı aday getirme adımını kullanır. Yalnızca proje ikinci bir sıralama adımı uygular.
+    counter_examples: []
+
+  - name: different
+    family: overlap
+    definition: Makalede kullanılan yöntem veya değerlendirme, proje biriminde belirtilen yaklaşımdan farklıdır.
+    examples:
+      - Aday seçimi için proje kosinüs benzerliği, makale ise sözcük eşleşmesine dayalı BM25 kullanır.
+    counter_examples: []
+
+  - name: not_addressed
+    family: overlap
+    definition: İncelenen kanıtlar proje birimindeki yöntem veya değerlendirmeyi ele almaz.
+    examples:
+      - Proje birimi aday seçme yöntemini belirtir. İncelenen metinler yalnızca veri kümesinin dil dağılımını bildirir.
+    counter_examples: []
