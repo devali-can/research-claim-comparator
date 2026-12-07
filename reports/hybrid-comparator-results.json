@@ -1,0 +1,304 @@
+{
+  "plan_sha256": "6d2e51dc20e214ac6547d9671cff4dd3b9554bf9a885268751c9963429408486",
+  "model": "qwen3.8-flash-next",
+  "settings": {
+    "thinking": false,
+    "temperature": 0
+  },
+  "new_embedding_calls": 0,
+  "calls": [
+    {
+      "case_id": "D01",
+      "method": "Dense",
+      "candidate_ids": [
+        "PC92",
+        "PC77",
+        "PC79",
+        "PC81",
+        "PC93"
+      ],
+      "source_block_ids": [
+        "p6-b5",
+        "p6-b7",
+        "p6-b9",
+        "p7-b1"
+      ],
+      "messages_sha256": "9a4c87ae5507cdc9e8ee7340a56f92997156e3d3b74ec1d22a22c1eb4290e839",
+      "api_attempted": true,
+      "status": "success",
+      "raw_response": "{\n  \"unit_id\": \"H101\",\n  \"relation\": \"supports\",\n  \"rationale\": \"PC77, geri getirme deneyinde bge-large-en-v1.5 modelinin test edildiğini ve bge-reranker-large kullanıldığını belirtir. PC92 ve PC93'te sunulan Tablo 5 verileri, bge-large-en-v1.5 için 'Without Reranker' ve 'With bge-reranker-large' sütunlarında Hits@10 değerlerinin (sırasıyla 0.6718 ve 0.7183) ayrı ayrı raporlandığını doğrular. Bu bulgular, hipotezdeki modelin test edildiği ve sonuçların reranker durumuna göre ayrıştırıldığı iddiasını destekler.\",\n  \"setting_match\": \"same\",\n  \"supporting_claim_ids\": [\n    \"PC77\",\n    \"PC92\",\n    \"PC93\"\n  ]\n}",
+      "input_tokens": 3324,
+      "output_tokens": 219,
+      "comparison": {
+        "unit_id": "H101",
+        "rationale": "PC77, geri getirme deneyinde bge-large-en-v1.5 modelinin test edildiğini ve bge-reranker-large kullanıldığını belirtir. PC92 ve PC93'te sunulan Tablo 5 verileri, bge-large-en-v1.5 için 'Without Reranker' ve 'With bge-reranker-large' sütunlarında Hits@10 değerlerinin (sırasıyla 0.6718 ve 0.7183) ayrı ayrı raporlandığını doğrular. Bu bulgular, hipotezdeki modelin test edildiği ve sonuçların reranker durumuna göre ayrıştırıldığı iddiasını destekler.",
+        "evidence": [
+          {
+            "block_id": "p6-b5",
+            "page": 6,
+            "section_path": [
+              "4 Benchmarking RAG system using MultiHop-RAG",
+              "4.1 Retrieval-related Task"
+            ],
+            "quote": "Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023).",
+            "quote_verified": true,
+            "match_type": "exact",
+            "match_score": 1.0,
+            "quote_start": 951,
+            "quote_end": 1082,
+            "claim_id": "PC77",
+            "attribution": "own_result"
+          },
+          {
+            "block_id": "p7-b1",
+            "page": 7,
+            "section_path": [
+              "4 Benchmarking RAG system using MultiHop-RAG",
+              "4.2 Generation-related Task"
+            ],
+            "quote": "| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |",
+            "quote_verified": true,
+            "match_type": "exact",
+            "match_score": 1.0,
+            "quote_start": 2471,
+            "quote_end": 2771,
+            "claim_id": "PC92",
+            "attribution": "own_result"
+          },
+          {
+            "block_id": "p7-b1",
+            "page": 7,
+            "section_path": [
+              "4 Benchmarking RAG system using MultiHop-RAG",
+              "4.2 Generation-related Task"
+            ],
+            "quote": "| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |",
+            "quote_verified": true,
+            "match_type": "exact",
+            "match_score": 1.0,
+            "quote_start": 1869,
+            "quote_end": 2169,
+            "claim_id": "PC93",
+            "attribution": "own_result"
+          }
+        ],
+        "verification": "not_run",
+        "verification_note": null,
+        "second_pass": "not_run",
+        "notes": [],
+        "unit_type": "hypothesis",
+        "relation": "supports",
+        "setting_match": "same"
+      },
+      "seconds": 9.19313189998502
+    },
+    {
+      "case_id": "D01",
+      "method": "Hybrid",
+      "candidate_ids": [
+        "PC92",
+        "PC77",
+        "PC84",
+        "PC75",
+        "PC79"
+      ],
+      "source_block_ids": [
+        "p6-b5",
+        "p6-b7",
+        "p6-b10",
+        "p7-b1"
+      ],
+      "messages_sha256": "614c0597e966c70c417a96fe4eebbaebb8ebd745d6e8dd3481a9fc752a22678b",
+      "api_attempted": true,
+      "status": "success",
+      "raw_response": "{\n  \"unit_id\": \"H101\",\n  \"relation\": \"supports\",\n  \"rationale\": \"PC75 ve PC77, bge-large-en-v1.5 modelinin test edildiğini ve bge-reranker-large kullanıldığını doğrular. PC92 ve PC79 ise Table 5'te bu modelin reranker olmadan ve reranker ile Hits@10 sonuçlarının (sırasıyla 0.6718 ve 0.7183) ayrı ayrı raporlandığını gösterir. Bu bulgular hipotezi tam olarak destekler.\",\n  \"setting_match\": \"same\",\n  \"supporting_claim_ids\": [\n    \"PC75\",\n    \"PC77\",\n    \"PC92\",\n    \"PC79\"\n  ]\n}",
+      "input_tokens": 2893,
+      "output_tokens": 183,
+      "comparison": {
+        "unit_id": "H101",
+        "rationale": "PC75 ve PC77, bge-large-en-v1.5 modelinin test edildiğini ve bge-reranker-large kullanıldığını doğrular. PC92 ve PC79 ise Table 5'te bu modelin reranker olmadan ve reranker ile Hits@10 sonuçlarının (sırasıyla 0.6718 ve 0.7183) ayrı ayrı raporlandığını gösterir. Bu bulgular hipotezi tam olarak destekler.",
+        "evidence": [
+          {
+            "block_id": "p6-b5",
+            "page": 6,
+            "section_path": [
+              "4 Benchmarking RAG system using MultiHop-RAG",
+              "4.1 Retrieval-related Task"
+            ],
+            "quote": "In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023).",
+            "quote_verified": true,
+            "match_type": "exact",
+            "match_score": 1.0,
+            "quote_start": 489,
+            "quote_end": 853,
+            "claim_id": "PC75",
+            "attribution": "own_result"
+          },
+          {
+            "block_id": "p6-b5",
+            "page": 6,
+            "section_path": [
+              "4 Benchmarking RAG system using MultiHop-RAG",
+              "4.1 Retrieval-related Task"
+            ],
+            "quote": "Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023).",
+            "quote_verified": true,
+            "match_type": "exact",
+            "match_score": 1.0,
+            "quote_start": 951,
+            "quote_end": 1082,
+            "claim_id": "PC77",
+            "attribution": "own_result"
+          },
+          {
+            "block_id": "p7-b1",
+            "page": 7,
+            "section_path": [
+              "4 Benchmarking RAG system using MultiHop-RAG",
+              "4.2 Generation-related Task"
+            ],
+            "quote": "| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |",
+            "quote_verified": true,
+            "match_type": "exact",
+            "match_score": 1.0,
+            "quote_start": 2471,
+            "quote_end": 2771,
+            "claim_id": "PC92",
+            "attribution": "own_result"
+          },
+          {
+            "block_id": "p6-b7",
+            "page": 6,
+            "section_path": [
+              "4 Benchmarking RAG system using MultiHop-RAG",
+              "4.1 Retrieval-related Task"
+            ],
+            "quote": "While Rerank can effectively improve retrieval relevance, the highest Hits@10 is only 0.7467 when the Reranker technique is used. Moreover, the drop in the highest Hits@4 to 0.6625 is worrisome.",
+            "quote_verified": true,
+            "match_type": "exact",
+            "match_score": 1.0,
+            "quote_start": 197,
+            "quote_end": 391,
+            "claim_id": "PC79",
+            "attribution": "own_result"
+          }
+        ],
+        "verification": "not_run",
+        "verification_note": null,
+        "second_pass": "not_run",
+        "notes": [],
+        "unit_type": "hypothesis",
+        "relation": "supports",
+        "setting_match": "same"
+      },
+      "seconds": 6.692473000002792
+    },
+    {
+      "case_id": "D03",
+      "method": "Dense",
+      "candidate_ids": [
+        "PC44",
+        "PC46",
+        "PC43",
+        "PC47",
+        "PC106"
+      ],
+      "source_block_ids": [
+        "p4-b5",
+        "p4-b7",
+        "p8-b4"
+      ],
+      "messages_sha256": "6cb82b218a42932d489a8380796143b4060208c8a5bc9681d1138722a1d1c611",
+      "api_attempted": true,
+      "status": "success",
+      "raw_response": "{\n  \"unit_id\": \"H103\",\n  \"relation\": \"supports\",\n  \"rationale\": \"Makale, haberlerin 26 Eylül 2023 ile 26 Aralık 2023 arasından seçildiğini ve bu tarihin LLM'lerin bilgi kesim tarihini aşarak eğitim verisiyle örtüşme ihtimalini azaltmayı amaçladığını açıkça belirtmektedir. Proje hipotezi bu yöntemi ve gerekçeyi doğru yansıtmaktadır.\",\n  \"setting_match\": \"same\",\n  \"supporting_claim_ids\": [\n    \"PC44\",\n    \"PC43\"\n  ]\n}",
+      "input_tokens": 1710,
+      "output_tokens": 151,
+      "comparison": {
+        "unit_id": "H103",
+        "rationale": "Makale, haberlerin 26 Eylül 2023 ile 26 Aralık 2023 arasından seçildiğini ve bu tarihin LLM'lerin bilgi kesim tarihini aşarak eğitim verisiyle örtüşme ihtimalini azaltmayı amaçladığını açıkça belirtmektedir. Proje hipotezi bu yöntemi ve gerekçeyi doğru yansıtmaktadır.",
+        "evidence": [
+          {
+            "block_id": "p4-b5",
+            "page": 4,
+            "section_path": [
+              "3 A Benchmarking Dataset: MultiHop-RAG",
+              "3.1 MultiHop-RAG Construction"
+            ],
+            "quote": "This timeframe extends beyond the knowledge cutoff of some widely-used LLMs, including ChatGPT and LLaMA, as of the time of writing. This selection also helps in teasing out the possibility of the underlying LLM having been exposed to these news articles.",
+            "quote_verified": true,
+            "match_type": "exact",
+            "match_score": 1.0,
+            "quote_start": 532,
+            "quote_end": 787,
+            "claim_id": "PC44",
+            "attribution": "own_result"
+          },
+          {
+            "block_id": "p4-b5",
+            "page": 4,
+            "section_path": [
+              "3 A Benchmarking Dataset: MultiHop-RAG",
+              "3.1 MultiHop-RAG Construction"
+            ],
+            "quote": "To mimic real-world RAG scenarios, where the knowledge base data, such as an enterprise's internal data, may differ from the LLMs' training data, we select news articles published from September 26, 2023, to December 26, 2023.",
+            "quote_verified": true,
+            "match_type": "exact",
+            "match_score": 1.0,
+            "quote_start": 305,
+            "quote_end": 531,
+            "claim_id": "PC43",
+            "attribution": "own_result"
+          }
+        ],
+        "verification": "not_run",
+        "verification_note": null,
+        "second_pass": "not_run",
+        "notes": [],
+        "unit_type": "hypothesis",
+        "relation": "supports",
+        "setting_match": "same"
+      },
+      "seconds": 3.2875432999862824
+    },
+    {
+      "case_id": "D03",
+      "method": "Hybrid",
+      "candidate_ids": [
+        "PC46",
+        "PC82",
+        "PC101",
+        "PC81",
+        "PC61"
+      ],
+      "source_block_ids": [
+        "p4-b7",
+        "p5-b4",
+        "p6-b9",
+        "p7-b5"
+      ],
+      "messages_sha256": "18c583e7a760e317e86cdfe643f1fa027d8d13d332c4cb2746c04afacfc0a37b",
+      "api_attempted": true,
+      "status": "success",
+      "raw_response": "{\n  \"unit_id\": \"H103\",\n  \"relation\": \"not_addressed\",\n  \"rationale\": \"Aday claim'ler (PC46, PC82, PC101, PC81, PC61) veri seti oluşturma metodolojisi, deneysel ayarlamalar ve LLM performans analizi üzerine odaklanmaktadır. Hiçbir claim, haberlerin seçim zaman aralığını (26 Eylül - 26 Aralık 2023) veya dil modeli eğitim verisiyle çakışmayı önleme stratejisini belirtmemektedir. Bu nedenle hipotez, mevcut aday kümesi kapsamında ne desteklenmiş ne de çürütülmüştür.\",\n  \"setting_match\": \"unclear\",\n  \"supporting_claim_ids\": []\n}",
+      "input_tokens": 1726,
+      "output_tokens": 182,
+      "comparison": {
+        "unit_id": "H103",
+        "rationale": "Verilen 5 aday claim ile sınırlı ön değerlendirme: Aday claim'ler (PC46, PC82, PC101, PC81, PC61) veri seti oluşturma metodolojisi, deneysel ayarlamalar ve LLM performans analizi üzerine odaklanmaktadır. Hiçbir claim, haberlerin seçim zaman aralığını (26 Eylül - 26 Aralık 2023) veya dil modeli eğitim verisiyle çakışmayı önleme stratejisini belirtmemektedir. Bu nedenle hipotez, mevcut aday kümesi kapsamında ne desteklenmiş ne de çürütülmüştür.",
+        "evidence": [],
+        "verification": "not_run",
+        "verification_note": null,
+        "second_pass": "not_run",
+        "notes": [
+          "Makale geneline ilişkin yokluk doğrulanmadı; ikinci geçiş yapılmadı.",
+          "Değerlendirilen aday ID'leri: PC46, PC82, PC101, PC81, PC61"
+        ],
+        "unit_type": "hypothesis",
+        "relation": "not_addressed",
+        "setting_match": null
+      },
+      "seconds": 11.392741099989507
+    }
+  ]
+}

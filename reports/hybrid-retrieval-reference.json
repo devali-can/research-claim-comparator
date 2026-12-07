@@ -1,0 +1,1061 @@
+{
+  "schema_version": "1.0",
+  "phase": "frozen_before_new_query_rankings",
+  "label_policy": {
+    "scope": "Önceden seçilmiş doğrudan kanıt hedefleri üzerindeki Recall@K; bütün olası alakalı claim'lerin eksiksiz etiketi değildir.",
+    "legacy_cases": "H01 ve C01 önceki koşularda görülmüştür. Önceki hedef ID'leri aynen korunur; bu iki vaka kör değerlendirme değildir.",
+    "new_cases": "D01-D06 yalnızca claim metinleri ve özgün kaynaklar okunarak seçildi; yeni sıralamalar görülmeden sabitlendi.",
+    "relevance": "Sorgunun yanıtı veya sınanması için doğrudan bir bileşen sağlayan kayıtlı claim'ler; destek ve karşıt kanıt aynı retrieval paydasına dahildir.",
+    "no_relabeling": true,
+    "unextracted_evidence": "Makalede bulunan fakat kayıtlı claim metinlerinde temsil edilmeyen kanıtlar Recall paydasına alınmaz; çıkarım kapsamı eksikliği olarak ayrı kaydedilir."
+  },
+  "parameters": {
+    "claim_count": 123,
+    "candidate_k": 20,
+    "ks": [
+      3,
+      5,
+      10
+    ]
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "kind": "legacy_hypothesis",
+      "query_from_project": true,
+      "relevant": [
+        {
+          "claim_id": "PC92",
+          "role": "partial_result_evidence",
+          "reason": "Önceki hedef korunur. voyage-02 sonuçları ve kaynak tablonun iki kolu; aynı başlangıç havuzunu tek başına doğrulamaz.",
+          "claim_text": "Table 5'e göre, bge-reranker-large ile kullanıldığında voyage-02 embedding modeli 0.7467 Hits@10 ve 0.586 MRR@10 performans göstererek tablodaki en yüksek sonuçları elde etmiştir.",
+          "evidence": [
+            {
+              "block_id": "p7-b1",
+              "page": 7,
+              "section_path": [
+                "4 Benchmarking RAG system using MultiHop-RAG",
+                "4.2 Generation-related Task"
+              ],
+              "quote": "| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 2471,
+              "quote_end": 2771,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        },
+        {
+          "claim_id": "PC93",
+          "role": "model_comparison_context",
+          "reason": "Önceki hedef korunur. jina modelinin düşük sonuçları; kaynak satır her iki reranker koşulunu içerir.",
+          "claim_text": "jina-embeddings-v2-base-en, hem reranker kullanıldığında hem de kullanılmadığında diğer değerlendirilen embedding modellerine kıyasla (MRR@10 için 0.0621-0.1412 aralığında) en düşük retrieval performansını sergilemiştir.",
+          "evidence": [
+            {
+              "block_id": "p7-b1",
+              "page": 7,
+              "section_path": [
+                "4 Benchmarking RAG system using MultiHop-RAG",
+                "4.2 Generation-related Task"
+              ],
+              "quote": "| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 1869,
+              "quote_end": 2169,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        }
+      ],
+      "query": "Aynı aday havuzu ve aynı K değeri kullanıldığında,\nyeniden sıralama eklemek yalnızca embedding benzerliğiyle\nsıralamaya göre ilgili kanıtların getirilme başarısını artırır."
+    },
+    {
+      "id": "C01",
+      "kind": "legacy_contribution",
+      "query_from_project": true,
+      "relevant": [
+        {
+          "claim_id": "PC78",
+          "role": "direct_method_evidence",
+          "reason": "Önceki hedef korunur. Embedding ile 20 adaydan sonra reranker ile top-K seçimini doğrudan tarif eder.",
+          "claim_text": "Embedding modeli kullanılarak 20 ilgili parça getirildikten sonra, Reranker kullanılarak top-K parça ek olarak seçilmektedir.",
+          "evidence": [
+            {
+              "block_id": "p6-b5",
+              "page": 6,
+              "section_path": [
+                "4 Benchmarking RAG system using MultiHop-RAG",
+                "4.1 Retrieval-related Task"
+              ],
+              "quote": "After retrieving 20 related chunks using the embedding model, we further select the top-K chunks using the Reranker.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 1083,
+              "quote_end": 1199,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        }
+      ],
+      "query": "Bu proje, çok adımlı sorularda önce embedding\nbenzerliğiyle 20 aday getiren, ardından yeniden sıralamayla\ntop-K kanıt seçen iki aşamalı bir retrieval yaklaşımı sunar."
+    },
+    {
+      "id": "D01",
+      "kind": "exact_technical_term_and_extraction_gap",
+      "query": "bge-large-en-v1.5 deneyde test edildi mi; Hits@10 skoru reranker öncesi ve sonrası kaçtır?",
+      "relevant": [
+        {
+          "claim_id": "PC75",
+          "role": "tested_model_component",
+          "reason": "Modelin deneyde test edildiğini tam model adıyla bildirir; bge modelinin sayısal sonuçları claim metninde bulunmaz.",
+          "claim_text": "Deneyde, OpenAI ada-embeddings, voyage-02 3, llm-embedder, bge-large-en-v1.5, jina-embeddings-v2-base-en, e5-base-v2 ve instructor-large dahil çeşitli embedding modelleri test edilmiştir.",
+          "evidence": [
+            {
+              "block_id": "p6-b5",
+              "page": 6,
+              "section_path": [
+                "4 Benchmarking RAG system using MultiHop-RAG",
+                "4.1 Retrieval-related Task"
+              ],
+              "quote": "In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023).",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 489,
+              "quote_end": 853,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        }
+      ],
+      "source_only_exclusions": [
+        {
+          "block_id": "p7-b1",
+          "quote_contains": "| bge-large-en-v1.5",
+          "reason": "Bu modelin Hits@10 0.6718 → 0.7183 sonucu tabloda vardır, fakat 123 claim'in metinlerinde bu modele ait sayısal sonuç çıkarılmamıştır. Retrieval kaçırması olarak sayılmaz.",
+          "page": 7,
+          "quote": "| bge-large-en-v1.5          |                      0.4298 |                      0.3423 |                       0.6718 |                      0.5221 |                              0.563 |                             0.4759 |                              0.7183 |                             0.6364 |",
+          "quote_start": 1568,
+          "quote_end": 1868
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "kind": "semantic_paraphrase",
+      "query": "Bilgi depomuz sorunun cevabını içermiyorsa, sistemin tahmin uydurmak yerine bilgi eksikliğini belirtmesi beklenir; bu sınama neyi ölçer?",
+      "relevant": [
+        {
+          "claim_id": "PC15",
+          "role": "test_purpose",
+          "reason": "Bilgi tabanından yanıtlanamayan sorgularla cevap uydurma riskinin sınanmasını açıklar.",
+          "claim_text": "Null sorgu, sorgunun bilgi tabanından türetilemediği bir senaryoyu temsil eder ve bu kategori, elde edilen metnin alakasız olduğu durumlarda bir LLM'in çok adımlı bir sorguya cevap uydurup uydurmayacağını değerlendirmek için kritik öneme sahiptir.",
+          "evidence": [
+            {
+              "block_id": "p2-b4",
+              "page": 2,
+              "section_path": [
+                "1 Introduction"
+              ],
+              "quote": "The Null query represents a scenario where the query cannot be derived from the knowledge base. This category is crucial for assessing whether an LLM might hallucinate an answer to a multi-hop query when the retrieved text lacks relevance.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1,
+              "quote_start": 430,
+              "quote_end": 669,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        },
+        {
+          "claim_id": "PC37",
+          "role": "test_purpose",
+          "reason": "Bu sınamanın üretim kalitesi ve halüsinasyonu ölçtüğünü söyler.",
+          "claim_text": "Yazarlar, null query'yi üretim kalitesini, özellikle de halüsinasyon sorununu değerlendirmek için kullanmaktadır.",
+          "evidence": [
+            {
+              "block_id": "p3-b10",
+              "page": 3,
+              "section_path": [
+                "2 RAG with multi-Hop queries",
+                "2.2 Multi-Hop Query"
+              ],
+              "quote": "We include the null query to assess the generation quality, especially regarding the issue of hallucination.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1,
+              "quote_start": 89,
+              "quote_end": 197,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        },
+        {
+          "claim_id": "PC38",
+          "role": "expected_response",
+          "reason": "Yanıt uydurmak yerine null yanıt beklenmesini açıklar.",
+          "claim_text": "Null query durumunda, bir geri getirme kümesi sağlansa bile, bir LLM'nin cevap halüsinasyonu yapmak yerine null yanıt üretmesi beklenir.",
+          "evidence": [
+            {
+              "block_id": "p3-b10",
+              "page": 3,
+              "section_path": [
+                "2 RAG with multi-Hop queries",
+                "2.2 Multi-Hop Query"
+              ],
+              "quote": "For a null query, even though a retrieved set is provided, an LLM should produce a null response instead of hallucinating an answer.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1,
+              "quote_start": 198,
+              "quote_end": 330,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        },
+        {
+          "claim_id": "PC61",
+          "role": "expected_response_and_setup",
+          "reason": "Yanıtı olmayan sorguların kurulumunu ve yetersiz bilgi yanıtını açıklar.",
+          "claim_text": "Null query'lerin oluşturulması için mevcut köprü varlıkları (bridgeentities) içinde bulunmayan varlıklar kullanılarak çok adımlı sorgular üretilmiş ve karmaşıklığı artırmak amacıyla kurgusal haber kaynağı meta verileri eklenmiştir; bu sorguların yanıtı \"yetersiz bilgi\" olmalıdır.",
+          "evidence": [
+            {
+              "block_id": "p5-b4",
+              "page": 5,
+              "section_path": [
+                "3 A Benchmarking Dataset: MultiHop-RAG",
+                "3.1 MultiHop-RAG Construction"
+              ],
+              "quote": "Null query is a query whose answer cannot be derived from the retrieved set. To create null queries, we generate multi-hop queries using entities that do not exist in the existing bridgeentities. To add complexity, we also include fictional news source metadata when formulating these questions, ensuring that the questions do not reference any contextually relevant content from the knowledge base. The answer to the null query should be \"insufficient information\" or similar.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 12,
+              "quote_end": 489,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "kind": "turkish_query_english_claims",
+      "query": "Haberlerin dil modellerinin eğitiminde görülmüş olma ihtimalini azaltmak için hangi tarih aralığı seçildi ve bu seçimin gerekçesi nedir?",
+      "relevant": [
+        {
+          "claim_id": "PC43",
+          "role": "date_interval",
+          "reason": "26 Eylül 2023 ile 26 Aralık 2023 tarih aralığını verir.",
+          "claim_text": "To simulate real-world RAG scenarios involving data distinct from LLM training sets, the authors selected news articles from September 26, 2023, to December 26, 2023.",
+          "evidence": [
+            {
+              "block_id": "p4-b5",
+              "page": 4,
+              "section_path": [
+                "3 A Benchmarking Dataset: MultiHop-RAG",
+                "3.1 MultiHop-RAG Construction"
+              ],
+              "quote": "To mimic real-world RAG scenarios, where the knowledge base data, such as an enterprise's internal data, may differ from the LLMs' training data, we select news articles published from September 26, 2023, to December 26, 2023.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1,
+              "quote_start": 305,
+              "quote_end": 531,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        },
+        {
+          "claim_id": "PC44",
+          "role": "selection_rationale",
+          "reason": "Bilgi kesim tarihi ve eğitimde görülme ihtimalini azaltma gerekçesini verir.",
+          "claim_text": "The chosen date range is intended to exceed the knowledge cutoff of LLMs like ChatGPT and LLaMA and to reduce the likelihood that the models were exposed to these articles during training.",
+          "evidence": [
+            {
+              "block_id": "p4-b5",
+              "page": 4,
+              "section_path": [
+                "3 A Benchmarking Dataset: MultiHop-RAG",
+                "3.1 MultiHop-RAG Construction"
+              ],
+              "quote": "This timeframe extends beyond the knowledge cutoff of some widely-used LLMs, including ChatGPT and LLaMA, as of the time of writing. This selection also helps in teasing out the possibility of the underlying LLM having been exposed to these news articles.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1,
+              "quote_start": 532,
+              "quote_end": 787,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "kind": "numeric_condition",
+      "query": "İlk üretim deneyinde en iyi 6 parça getirilir ve getirilen metnin toplam uzunluğu 2.048 tokenı aşmaz.",
+      "relevant": [
+        {
+          "claim_id": "PC83",
+          "role": "numeric_setup",
+          "reason": "6 parça ve 2.048 toplam uzunluk sınırını aynı deney koşulunda açıkça verir.",
+          "claim_text": "İlk deneyde, elde edilen metnin toplam uzunluğu 2.048'i aşmayacak şekilde en iyi 6 parça (chunk) geri getirilir.",
+          "evidence": [
+            {
+              "block_id": "p6-b10",
+              "page": 6,
+              "section_path": [
+                "4 Benchmarking RAG system using MultiHop-RAG",
+                "4.2 Generation-related Task"
+              ],
+              "quote": "In the first experiment, we retrieve top-6 chunks so that the total length of the retrieved text does not exceed 2,048.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 18,
+              "quote_end": 137,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "kind": "counterevidence",
+      "query": "Alınan metinle beslenen GPT-4'ün başarısı, doğru kanıtın verildiği koşulla aynıdır.",
+      "relevant": [
+        {
+          "claim_id": "PC89",
+          "role": "counterevidence_retrieved_arm",
+          "reason": "Alınan metin koşulunda 0.56 başarısını verir; diğer kolla birlikte eşitlik iddiasını sınar.",
+          "claim_text": "GPT-4 model achieves only 0.56 accuracy when using retrieved chunks, which is attributed to the retrieval component's failure in retrieving relevant evidences.",
+          "evidence": [
+            {
+              "block_id": "p6-b11",
+              "page": 6,
+              "section_path": [
+                "4 Benchmarking RAG system using MultiHop-RAG",
+                "4.2 Generation-related Task"
+              ],
+              "quote": "the response accuracy rate using the retrieved chunks is not satisfactory, with the state-of-theart GPT-4 model achieving only 0.56 accuracy. This is expected, because the retrieval component falls short in retrieving relevant evidences from the knowledge base.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 98,
+              "quote_end": 359,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        },
+        {
+          "claim_id": "PC91",
+          "role": "counterevidence_ground_truth_arm",
+          "reason": "Doğru kanıt koşulunda 0.89 başarısını verir; alınan metin koluyla birlikte karşıt kanıttır.",
+          "claim_text": "When provided with ground-truth evidences, GPT-4 achieves an accuracy of 0.89, while Google-PaLM follows with an accuracy of 0.74.",
+          "evidence": [
+            {
+              "block_id": "p6-b11",
+              "page": 6,
+              "section_path": [
+                "4 Benchmarking RAG system using MultiHop-RAG",
+                "4.2 Generation-related Task"
+              ],
+              "quote": "GPT-4 achieves strong reasoning capability with an accuracy of 0.89, followed by the second-based LLM Google-PaLM with an accuracy of 0.74.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 604,
+              "quote_end": 743,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        },
+        {
+          "claim_id": "PC94",
+          "role": "direct_counterevidence",
+          "reason": "İki koşulu %56 ve %89 olarak birlikte verir; eşitlik iddiasına doğrudan karşı çıkar.",
+          "claim_text": "GPT-4'ün retrieved chunk koşuluyla %56, ground-truth chunk koşuluyla ise %89 üretim doğruluğu elde ettiği belirtilmiştir.",
+          "evidence": [
+            {
+              "block_id": "p7-b3",
+              "page": 7,
+              "section_path": [
+                "4 Benchmarking RAG system using MultiHop-RAG",
+                "4.2 Generation-related Task"
+              ],
+              "quote": "GPT-4                 |                         0.56 |                            0.89",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 223,
+              "quote_end": 309,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "kind": "english_query_turkish_claim_and_numeric",
+      "query": "What proportion of MultiHop-RAG questions require exactly two supporting pieces of evidence, and what is their count?",
+      "relevant": [
+        {
+          "claim_id": "PC68",
+          "role": "approximate_proportion_component",
+          "reason": "İki kanıt gerektiren sorguların yaklaşık %42 olduğunu verir; sayısal yanıtın oran bileşenidir.",
+          "claim_text": "The number of evidence required varies among queries: about 42% require two pieces of evidence, while approximately 30% and 15% require three and four pieces, respectively.",
+          "evidence": [
+            {
+              "block_id": "p5-b11",
+              "page": 5,
+              "section_path": [
+                "3 A Benchmarking Dataset: MultiHop-RAG",
+                "3.2 Descriptive Statistics"
+              ],
+              "quote": "Around 42% of queries can be answered using two pieces of evidence, while approximately 30% and 15% of queries can be answered using three or four pieces of evidence, respectively.",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 922,
+              "quote_end": 1102,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        },
+        {
+          "claim_id": "PC69",
+          "role": "exact_proportion_and_count",
+          "reason": "İki kanıt için %42,18 ve 1078 sorgu sayısını birlikte verir.",
+          "claim_text": "MultiHop-RAG veri kümesindeki çok adımlı sorguların %42,18'i (1078 adet) cevaplama için 2 kanıt gerektirmektedir.",
+          "evidence": [
+            {
+              "block_id": "p6-b1",
+              "page": 6,
+              "section_path": [
+                "4 Benchmarking RAG system using MultiHop-RAG"
+              ],
+              "quote": "| 2                         |    1078 | 42.18%       |",
+              "quote_verified": true,
+              "match_type": "exact",
+              "match_score": 1.0,
+              "quote_start": 272,
+              "quote_end": 326,
+              "claim_id": null,
+              "attribution": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "c01_review_claim_ids": [
+    "PC32",
+    "PC69",
+    "PC24",
+    "PC05"
+  ],
+  "inputs": {
+    "artifacts\\multihop-rerank-example\\project.json": "40cda903ba40769de479c1266b2d276feafc6d7c3d56e86888ce34c1698f50b9",
+    "artifacts\\full-paper-thinking-false\\results.json": "ed31e1a2d545ec36ced17b42cfba69d4c0ea28d9e2b4b77398350477959847f7",
+    "artifacts\\p6-b5-reeval-20261128\\parsed-paper.json": "37d8936709760ebd09f9199e541bcbc2767f889e9741ce4ab9656b30bc828b91"
+  },
+  "production_sha256": {
+    "src\\rcc\\hybrid.py": "240b5e818b55bcff92c25209e541d878dfb5897fd51c814c151d90fc83364fc0",
+    "src\\rcc\\bm25.py": "f96484aca6c3ac7c357abf0be3658f9b7a7823bc911f73daeb3fc66514f29099",
+    "src\\rcc\\retrieval.py": "7ab243433c56bae334c4cc722b40dfc60aacc8096eb74767cfbbab7275a27429"
+  },
+  "claim_ids_in_order": [
+    "PC01",
+    "PC02",
+    "PC03",
+    "PC04",
+    "PC05",
+    "PC06",
+    "PC07",
+    "PC08",
+    "PC09",
+    "PC10",
+    "PC11",
+    "PC12",
+    "PC13",
+    "PC14",
+    "PC15",
+    "PC16",
+    "PC17",
+    "PC18",
+    "PC19",
+    "PC20",
+    "PC21",
+    "PC22",
+    "PC23",
+    "PC24",
+    "PC25",
+    "PC26",
+    "PC27",
+    "PC28",
+    "PC29",
+    "PC30",
+    "PC31",
+    "PC32",
+    "PC33",
+    "PC34",
+    "PC35",
+    "PC36",
+    "PC37",
+    "PC38",
+    "PC39",
+    "PC40",
+    "PC41",
+    "PC42",
+    "PC43",
+    "PC44",
+    "PC45",
+    "PC46",
+    "PC47",
+    "PC48",
+    "PC49",
+    "PC50",
+    "PC51",
+    "PC52",
+    "PC53",
+    "PC54",
+    "PC55",
+    "PC56",
+    "PC57",
+    "PC58",
+    "PC59",
+    "PC60",
+    "PC61",
+    "PC62",
+    "PC63",
+    "PC64",
+    "PC65",
+    "PC66",
+    "PC67",
+    "PC68",
+    "PC69",
+    "PC70",
+    "PC71",
+    "PC72",
+    "PC73",
+    "PC74",
+    "PC75",
+    "PC76",
+    "PC77",
+    "PC78",
+    "PC79",
+    "PC80",
+    "PC81",
+    "PC82",
+    "PC83",
+    "PC84",
+    "PC85",
+    "PC86",
+    "PC87",
+    "PC88",
+    "PC89",
+    "PC90",
+    "PC91",
+    "PC92",
+    "PC93",
+    "PC94",
+    "PC95",
+    "PC96",
+    "PC97",
+    "PC98",
+    "PC99",
+    "PC100",
+    "PC101",
+    "PC102",
+    "PC103",
+    "PC104",
+    "PC105",
+    "PC106",
+    "PC107",
+    "PC108",
+    "PC109",
+    "PC110",
+    "PC111",
+    "PC112",
+    "PC113",
+    "PC114",
+    "PC115",
+    "PC116",
+    "PC117",
+    "PC118",
+    "PC119",
+    "PC120",
+    "PC121",
+    "PC122",
+    "PC123"
+  ],
+  "c01_review_sources": {
+    "PC32": {
+      "claim_text": "Bu çalışma, çok adımlı (multi-hop) sorguları, cevap için birden fazla destekleyici kanıt parçasını getirip bunlar üzerinde akıl yürütmeyi gerektiren sorgular olarak tanımlar.",
+      "evidence": [
+        {
+          "block_id": "p3-b5",
+          "page": 3,
+          "section_path": [
+            "2 RAG with multi-Hop queries",
+            "2.2 Multi-Hop Query"
+          ],
+          "quote": "We define a multi-hop query as one that requires retrieving and reasoning over multiple pieces of supporting evidence to provide an answer.",
+          "quote_verified": true,
+          "match_type": "exact",
+          "match_score": 1,
+          "quote_start": 0,
+          "quote_end": 139,
+          "claim_id": null,
+          "attribution": null
+        }
+      ]
+    },
+    "PC69": {
+      "claim_text": "MultiHop-RAG veri kümesindeki çok adımlı sorguların %42,18'i (1078 adet) cevaplama için 2 kanıt gerektirmektedir.",
+      "evidence": [
+        {
+          "block_id": "p6-b1",
+          "page": 6,
+          "section_path": [
+            "4 Benchmarking RAG system using MultiHop-RAG"
+          ],
+          "quote": "| 2                         |    1078 | 42.18%       |",
+          "quote_verified": true,
+          "match_type": "exact",
+          "match_score": 1.0,
+          "quote_start": 272,
+          "quote_end": 326,
+          "claim_id": null,
+          "attribution": null
+        }
+      ]
+    },
+    "PC24": {
+      "claim_text": "Birinci deney, çok adımlı sorgular için ilgili kanıtları almak amacıyla farklı gömme modellerinin karşılaştırılmasını içermektedir.",
+      "evidence": [
+        {
+          "block_id": "p2-b6",
+          "page": 2,
+          "section_path": [
+            "1 Introduction"
+          ],
+          "quote": "The first experiment involves a comparison of different embedding models for retrieving relevant evidence for multi-hop queries.",
+          "quote_verified": true,
+          "match_type": "exact",
+          "match_score": 1,
+          "quote_start": 148,
+          "quote_end": 276,
+          "claim_id": null,
+          "attribution": null
+        }
+      ]
+    },
+    "PC05": {
+      "claim_text": "Birinci deneyde, çoklu hop sorguları için kanıt geri getirmede farklı gömme (embedding) modelleri karşılaştırılmaktadır.",
+      "evidence": [
+        {
+          "block_id": "p1-b6",
+          "page": 1,
+          "section_path": [
+            "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+            "Abstract"
+          ],
+          "quote": "The first experiment compares different embedding models for retrieving evidence for multi-hop queries.",
+          "quote_verified": true,
+          "match_type": "exact",
+          "match_score": 1,
+          "quote_start": 938,
+          "quote_end": 1041,
+          "claim_id": null,
+          "attribution": null
+        }
+      ]
+    }
+  },
+  "source_contexts": {
+    "p1-b6": {
+      "block_id": "p1-b6",
+      "page": 1,
+      "section_path": [
+        "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+        "Abstract"
+      ],
+      "kind": "paragraph",
+      "text": "Retrieval-augmented generation (RAG) augments large language models (LLM) by retrieving relevant knowledge, showing promising potential in mitigating LLM hallucinations and enhancing response quality, thereby facilitating the great adoption of LLMs in practice. However, we find that existing RAG systems are inadequate in answering multi-hop queries, which require retrieving and reasoning over multiple pieces of supporting evidence. Furthermore, to our knowledge, no existing RAG benchmarking dataset focuses on multihop queries. In this paper, we develop a novel dataset, MultiHop-RAG, which consists of a knowledge base, a large collection of multihop queries, their ground-truth answers, and the associated supporting evidence. We detail the procedure of building the dataset, utilizing an English news article dataset as the underlying RAG knowledge base. We demonstrate the benchmarking utility of MultiHopRAG in two experiments. The first experiment compares different embedding models for retrieving evidence for multi-hop queries. In the second experiment, we examine the capabilities of various state-of-the-art LLMs, including GPT-4, PaLM, and Llama2-70B, in reasoning and answering multi-hop queries given the evidence. Both experiments reveal that existing RAG methods perform unsatisfactorily in retrieving and answering multi-hop queries. We hope MultiHop-RAG will be a valuable resource for the community in developing effective RAG systems, thereby facilitating greater adoption of LLMs in practice. The MultiHopRAG and implemented RAG system is publicly available at https://github.com/yixuantt/ MultiHop-RAG/.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 87.406,
+          "y0": 153.0457743929204,
+          "x1": 273.86745311680016,
+          "y1": 603.9386526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p2-b4": {
+      "block_id": "p2-b4",
+      "page": 2,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "paragraph",
+      "text": "Based on the RAG queries commonly encountered in real-world scenarios, we first categorize multi-hop queries into four types: Inference query, Comparison query, Temporal query, and Null query. The first three types - Inference, Comparison, and Temporal - require the retrieval and analysis of evidence from multiple sources, encompassing tasks like inferring relationships, comparing data points, and sequencing events over time. The Null query represents a scenario where the query cannot be derived from the knowledge base. This category is crucial for assessing whether an LLM might hallucinate an answer to a multi-hop query when the retrieved text lacks relevance.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 2,
+          "x0": 70.506,
+          "y0": 165.07847196814157,
+          "x1": 291.0474853026,
+          "y1": 350.5818241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p2-b6": {
+      "block_id": "p2-b6",
+      "page": 2,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "paragraph",
+      "text": "We demonstrate the benchmarking capabilities of MultiHop-RAG using two experiments, utilizing a RAG system implemented with LlamaIndex (Liu, 2022). The first experiment involves a comparison of different embedding models for retrieving relevant evidence for multi-hop queries. In the second experiment, we assess the reasoning and answering abilities of various state-of-the-art LLMs, including GPT-4, GPT-3.5, PaLM, Claude-2, Llama2-70B, and Mixtral-8x7B, for multi-hop queries when retrieved text is provided. The results from both experiments indicate that the current RAG implementations are inadequate for effectively retrieving and answering multi-hop queries. We publicly release this challenging MultiHop-RAG dataset and hope it will be a valuable resource for the community in developing and benchmarking RAG systems, thereby unleashing the great potential of generative AI in practice.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 2,
+          "x0": 305.869,
+          "y0": 68.60347196814155,
+          "x1": 526.2252379480005,
+          "y1": 254.10782410000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 3,
+          "x0": 70.473,
+          "y0": 703.6054719681416,
+          "x1": 290.94111099600013,
+          "y1": 767.1668241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p3-b5": {
+      "block_id": "p3-b5",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.2 Multi-Hop Query"
+      ],
+      "kind": "paragraph",
+      "text": "We define a multi-hop query as one that requires retrieving and reasoning over multiple pieces of supporting evidence to provide an answer. In other words, for a multi-hop query q, the chunks in the retrieval set Rq collectively provide an answer to q. For example, the query \"Which company among Google, Apple, and Nvidia reported the largest profit margins in their third-quarter reports for 2023?\" requires 1) retrieving relevant pieces of evidence related to profit margins from the reports of the three companies; 2) generating an answer by comparing and reasoning from the multiple pieces of retrieved evidence. This differs from a singlehop query such as \"What is Google's profit margin in the third-quarter reports for 2023,\" where the answer can be directly derived from a single piece of evidence.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 70.353,
+          "y0": 191.14047196814158,
+          "x1": 290.94138339600005,
+          "y1": 417.2918241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p3-b10": {
+      "block_id": "p3-b10",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.2 Multi-Hop Query"
+      ],
+      "kind": "paragraph",
+      "text": "Null query: For such as query q, the answer cannot be derived from the retrieved set Rq. We include the null query to assess the generation quality, especially regarding the issue of hallucination. For a null query, even though a retrieved set is provided, an LLM should produce a null response instead of hallucinating an answer. For example, assuming ABCD is a non-existent company, a null query might ask: What are the sales of company ABCD as reported in its 2022 and 2023 annual reports?",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 306.142,
+          "y0": 438.8415437,
+          "x1": 526.2189761245997,
+          "y1": 570.417279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p4-b5": {
+      "block_id": "p4-b5",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Step 1: Dataset Collection. We download a news dataset using the mediastack API 1 , a REST API interface delivering worldwide news data. The news data source comprises various English-language websites covering a range of news categories: entertainment, business, sports, technology, health, and science. To mimic real-world RAG scenarios, where the knowledge base data, such as an enterprise's internal data, may differ from the LLMs' training data, we select news articles published from September 26, 2023, to December 26, 2023. This timeframe extends beyond the knowledge cutoff of some widely-used LLMs, including ChatGPT and LLaMA, as of the time of writing. This selection also helps in teasing out the possibility of the underlying LLM having been exposed to these news articles. We only keep articles with a token length greater than or equal to 1,024. Every news article is paired with metadata, including the title, publish date, author, category, URL, and news source.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 70.473,
+          "y0": 87.23647196814159,
+          "x1": 291.04292529880024,
+          "y1": 327.36227900000006,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 4,
+          "x0": 306.142,
+          "y0": 730.7034719681416,
+          "x1": 524.4077818880003,
+          "y1": 767.1668241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p5-b4": {
+      "block_id": "p5-b4",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Null Query: Null query is a query whose answer cannot be derived from the retrieved set. To create null queries, we generate multi-hop queries using entities that do not exist in the existing bridgeentities. To add complexity, we also include fictional news source metadata when formulating these questions, ensuring that the questions do not reference any contextually relevant content from the knowledge base. The answer to the null query should be \"insufficient information\" or similar.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 70.866,
+          "y0": 274.1894719681417,
+          "x1": 290.949237948,
+          "y1": 405.922279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p5-b11": {
+      "block_id": "p5-b11",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.2 Descriptive Statistics"
+      ],
+      "kind": "paragraph",
+      "text": "The MultiHop-RAG dataset contains six different types of news articles, covering 609 distinct news, with an average of 2,046 tokens. The distribution of the news categories is shown in Table 2. MultiHopRAG contains four types of multi-hop queries and the distribution of these queries is shown in Table 3. In total, about 88% of queries in the dataset are non-null queries where answers can be retrieved and reasoned from the knowledge base. In addition, the form of queries exhibits considerable diversity. Approximately 27% of interrogative queries start with \"does,\" around 15% initiate with \"what,\" a similar proportion start \"which,\" and 14% begin with \"who,\" with the remainder incorporating a small percentage of other interrogative words such as \"when.\" Moreover, the number of evidence required to answer a multi-hop query varies. Table 4 shows the distribution of evidence numbers for each query in the dataset. Around 42% of queries can be answered using two pieces of evidence, while approximately 30% and 15% of queries can be answered using three or four pieces of evidence, respectively.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 305.749,
+          "y0": 143.33547196814163,
+          "x1": 526.3232889388003,
+          "y1": 450.7818241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p6-b1": {
+      "block_id": "p6-b1",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG"
+      ],
+      "kind": "table",
+      "text": "Table 4: The distribution of the number of evidence required to answer multi-hop queries in MultiHop-RAG.\n\n| Num. of Evidence Needed   |   Count | Percentage   |\n|---------------------------|---------|--------------|\n| 0 (Null Query)            |     301 | 11.78%       |\n| 2                         |    1078 | 42.18%       |\n| 3                         |     779 | 30.48%       |\n| 4                         |     398 | 15.56%       |\n| Total                     |   2,556 | 100.00 %     |",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 70.08916253723554,
+          "y0": 691.719633837086,
+          "x1": 287.1716341804658,
+          "y1": 772.2388527046983,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p6-b5": {
+      "block_id": "p6-b5",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.1 Retrieval-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "Experiment Setup: We implement an RAG system using the LlamaIndex framework (Liu, 2022). We partition the documents in the MultiHop-RAG knowledge base into chunks, each consisting of 256 tokens. We then convert the chunks using an embedding model and save the embeddings into a vector database. Similarly, in the retrieval step, we convert a query using the same embedding model and retrieve the top-K most relevant chunks that have the highest cosine similarity with the query embedding. In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023). NULL queries are excluded in this experiment because there is no matching evidence to the query. Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023). After retrieving 20 related chunks using the embedding model, we further select the top-K chunks using the Reranker.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 70.353,
+          "y0": 90.92447196814157,
+          "x1": 291.04545621000005,
+          "y1": 398.797279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 6,
+          "x0": 306.142,
+          "y0": 744.2534719681415,
+          "x1": 524.4103127991998,
+          "y1": 767.1668241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p6-b10": {
+      "block_id": "p6-b10",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "Experiment Setup: In the first experiment, we retrieve top-6 chunks so that the total length of the retrieved text does not exceed 2,048. All queries in MultiHop-RAG are tested in the experiment. In the second experiment, since the null queries do not have associated evidence, we exclude this type of query in the experiment. For the LLMs used in the experiment, we consider state-of-theart commercial models, including GPT-4 (OpenAI, 2023), GPT-3.5, Claude-2 (Anthropic, 2023), and Google-PaLM (Google, 2023). We obtain answers using the provided API of the respective models. We also assess some open-source models, including Mixtral-8x7b-instruct (Jiang et al., 2024) and Llama-2-70b-chat-hf (Touvron et al., 2023).",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 305.629,
+          "y0": 110.73347196814154,
+          "x1": 526.3175289340003,
+          "y1": 310.21227899999997,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p6-b11": {
+      "block_id": "p6-b11",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "Experiment Results: Table 6 shows the response accuracy of different LLMs. First, we can see that the response accuracy rate using the retrieved chunks is not satisfactory, with the state-of-theart GPT-4 model achieving only 0.56 accuracy. This is expected, because the retrieval component falls short in retrieving relevant evidences from the knowledge base. Second, even when we provide the LLM with the ground-truth evidences, we can see that the response accuracy is far from being perfect. Open source LLM such as Llama02-70B and Mixtral-8x7B only achieve an accuracy of 0.32 and 0.36 respectively. GPT-4 achieves strong reasoning capability with an accuracy of 0.89, followed by the second-based LLM Google-PaLM with an accuracy of 0.74.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 306.142,
+          "y0": 68.60347196814155,
+          "x1": 524.4147637120002,
+          "y1": 105.49227899999994,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 7,
+          "x0": 70.528,
+          "y0": 288.83447196814166,
+          "x1": 291.04152893400004,
+          "y1": 460.7898241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p7-b1": {
+      "block_id": "p7-b1",
+      "page": 7,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "table",
+      "text": "Table 5: Retrieval performance of different embedding models.\n\n| Embedding                  |   Without Reranker - MRR@10 |   Without Reranker - MAP@10 |   Without Reranker - Hits@10 |   Without Reranker - Hits@4 |   With bge-reranker-large - MRR@10 |   With bge-reranker-large - MAP@10 |   With bge-reranker-large - Hits@10 |   With bge-reranker-large - Hits@4 |\n|----------------------------|-----------------------------|-----------------------------|------------------------------|-----------------------------|------------------------------------|------------------------------------|-------------------------------------|------------------------------------|\n| text-embedding-ada-002     |                      0.4203 |                      0.3431 |                       0.6381 |                       0.504 |                             0.5477 |                             0.4625 |                              0.7059 |                             0.6169 |\n| text-search-ada-query-001  |                      0.4203 |                      0.3431 |                       0.6399 |                      0.5031 |                             0.5483 |                             0.4625 |                              0.7064 |                             0.6174 |\n| llm-embedder               |                      0.2558 |                      0.1725 |                       0.4499 |                      0.3189 |                              0.425 |                             0.3059 |                              0.5478 |                             0.4756 |\n| bge-large-en-v1.5          |                      0.4298 |                      0.3423 |                       0.6718 |                      0.5221 |                              0.563 |                             0.4759 |                              0.7183 |                             0.6364 |\n| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |\n| intfloat/e5-base-v2        |                      0.1843 |                      0.1161 |                       0.3556 |                      0.2334 |                             0.3237 |                             0.2165 |                              0.4176 |                             0.3716 |\n| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |\n| hkunlp/instructor-large    |                      0.3458 |                       0.265 |                       0.5717 |                      0.4229 |                             0.5115 |                             0.4118 |                               0.659 |                             0.5775 |",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 7,
+          "x0": 70.03653032274694,
+          "y0": 647.6746989805172,
+          "x1": 522.5467683977985,
+          "y1": 771.9781827228935,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    "p7-b3": {
+      "block_id": "p7-b3",
+      "page": 7,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "table",
+      "text": "Table 6: Generation accuracy of LLMs.\n\n| Models                |   Accuracy - Retrieved Chunk |   Accuracy - Ground-truth Chunk |\n|-----------------------|------------------------------|---------------------------------|\n| GPT-4                 |                         0.56 |                            0.89 |\n| ChatGPT               |                         0.44 |                            0.57 |\n| Llama-2-70b-chat-hf   |                         0.28 |                            0.32 |\n| Mixtral-8x7B-Instruct |                         0.32 |                            0.36 |\n| Claude-2.1            |                         0.52 |                            0.56 |\n| Google-PaLM           |                         0.47 |                            0.74 |",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 7,
+          "x0": 70.40387376618865,
+          "y0": 513.5228392304264,
+          "x1": 287.8928334432512,
+          "y1": 605.7294653662819,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    }
+  },
+  "frozen_at": "2026-12-05T02:22:34.858128+03:00"
+}

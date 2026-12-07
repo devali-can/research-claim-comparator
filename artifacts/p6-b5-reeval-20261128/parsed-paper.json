@@ -1,0 +1,4426 @@
+{
+  "schema_version": "0.1",
+  "paper_id": "743155d9b0541c99a7f6fb89772fc0856cf32989db61204bb6796fe293cf0fcb",
+  "title": null,
+  "abstract": "Retrieval-augmented generation (RAG) augments large language models (LLM) by retrieving relevant knowledge, showing promising potential in mitigating LLM hallucinations and enhancing response quality, thereby facilitating the great adoption of LLMs in practice. However, we find that existing RAG systems are inadequate in answering multi-hop queries, which require retrieving and reasoning over multiple pieces of supporting evidence. Furthermore, to our knowledge, no existing RAG benchmarking dataset focuses on multihop queries. In this paper, we develop a novel dataset, MultiHop-RAG, which consists of a knowledge base, a large collection of multihop queries, their ground-truth answers, and the associated supporting evidence. We detail the procedure of building the dataset, utilizing an English news article dataset as the underlying RAG knowledge base. We demonstrate the benchmarking utility of MultiHopRAG in two experiments. The first experiment compares different embedding models for retrieving evidence for multi-hop queries. In the second experiment, we examine the capabilities of various state-of-the-art LLMs, including GPT-4, PaLM, and Llama2-70B, in reasoning and answering multi-hop queries given the evidence. Both experiments reveal that existing RAG methods perform unsatisfactorily in retrieving and answering multi-hop queries. We hope MultiHop-RAG will be a valuable resource for the community in developing effective RAG systems, thereby facilitating greater adoption of LLMs in practice. The MultiHopRAG and implemented RAG system is publicly available at https://github.com/yixuantt/ MultiHop-RAG/.",
+  "language": "en",
+  "page_count": 14,
+  "blocks": [
+    {
+      "block_id": "p1-b1",
+      "page": 1,
+      "section_path": [],
+      "kind": "paragraph",
+      "text": "arXiv:2401.15391v1 [cs.CL] 27 Jan 2024",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 18.759999999999998,
+          "y0": 232.0,
+          "x1": 36.206559297218156,
+          "y1": 575.3000000000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-b2",
+      "page": 1,
+      "section_path": [
+        "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries"
+      ],
+      "kind": "paragraph",
+      "text": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 85.331,
+          "y0": 733.2006441999999,
+          "x1": 510.26544399999966,
+          "y1": 762.037878,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-b3",
+      "page": 1,
+      "section_path": [
+        "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries"
+      ],
+      "kind": "paragraph",
+      "text": "Yixuan Tang and Yi Yang",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 231.55,
+          "y0": 697.3253632,
+          "x1": 366.71441120000003,
+          "y1": 708.073088,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-b4",
+      "page": 1,
+      "section_path": [
+        "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries"
+      ],
+      "kind": "paragraph",
+      "text": "Hong Kong University of Science and Technology {yixuantang,imyiyang}@ust.hk",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 178.475,
+          "y0": 669.9394759586626,
+          "x1": 419.7907120000001,
+          "y1": 693.6588352,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-b5",
+      "page": 1,
+      "section_path": [
+        "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+        "Abstract"
+      ],
+      "kind": "paragraph",
+      "text": "Abstract",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 157.75799999999998,
+          "y0": 615.8333632,
+          "x1": 202.24329920000002,
+          "y1": 626.581088,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-b6",
+      "page": 1,
+      "section_path": [
+        "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+        "Abstract"
+      ],
+      "kind": "paragraph",
+      "text": "Retrieval-augmented generation (RAG) augments large language models (LLM) by retrieving relevant knowledge, showing promising potential in mitigating LLM hallucinations and enhancing response quality, thereby facilitating the great adoption of LLMs in practice. However, we find that existing RAG systems are inadequate in answering multi-hop queries, which require retrieving and reasoning over multiple pieces of supporting evidence. Furthermore, to our knowledge, no existing RAG benchmarking dataset focuses on multihop queries. In this paper, we develop a novel dataset, MultiHop-RAG, which consists of a knowledge base, a large collection of multihop queries, their ground-truth answers, and the associated supporting evidence. We detail the procedure of building the dataset, utilizing an English news article dataset as the underlying RAG knowledge base. We demonstrate the benchmarking utility of MultiHopRAG in two experiments. The first experiment compares different embedding models for retrieving evidence for multi-hop queries. In the second experiment, we examine the capabilities of various state-of-the-art LLMs, including GPT-4, PaLM, and Llama2-70B, in reasoning and answering multi-hop queries given the evidence. Both experiments reveal that existing RAG methods perform unsatisfactorily in retrieving and answering multi-hop queries. We hope MultiHop-RAG will be a valuable resource for the community in developing effective RAG systems, thereby facilitating greater adoption of LLMs in practice. The MultiHopRAG and implemented RAG system is publicly available at https://github.com/yixuantt/ MultiHop-RAG/.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 87.406,
+          "y0": 153.0457743929204,
+          "x1": 273.86745311680016,
+          "y1": 603.9386526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-b7",
+      "page": 1,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "paragraph",
+      "text": "1 Introduction",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 70.86600000000001,
+          "y0": 129.74136320000002,
+          "x1": 153.67967040000002,
+          "y1": 140.48908800000004,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-b8",
+      "page": 1,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "paragraph",
+      "text": "The emergence of large language models (LLMs), such as ChatGPT, has fostered a wide range of innovations, powering intelligent chatbots and other natural language processing (NLP) applications (OpenAI, 2023). One promising use case is RetrievalAugmented Generation (RAG) (Asai et al., 2023), which optimizes the output of a large language model by referencing an external knowledge base outside of the LLM training data sources before generating a response. RAG improves LLM's response (Borgeaud et al., 2022) and also mitigates the occurrence of hallucinations, thereby enhancing the models' credibility (Gao et al., 2023). LLMbased frameworks, such as LlamaIndex (Liu, 2022) and LangChain (Chase, 2022), specialize in supporting RAG pipelines.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 70.528,
+          "y0": 68.60347196814155,
+          "x1": 290.949237948,
+          "y1": 118.61582409999994,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 1,
+          "x0": 305.749,
+          "y0": 299.3914719681417,
+          "x1": 526.2173833960002,
+          "y1": 457.7968241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-b9",
+      "page": 1,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "figure_caption",
+      "text": "Figure 1: RAG with multi-hop query.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 340.781,
+          "y0": 484.0017743929203,
+          "x1": 489.77168299999965,
+          "y1": 492.55365259999996,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-b10",
+      "page": 1,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "paragraph",
+      "text": "In real-world Retrieval-Augmented Generation (RAG) applications, a user's query often necessitates retrieving and reasoning over evidence from multiple documents, a process known as multi-hop query. For instance, consider financial analysis using a database of financial reports. A financial analyst might query, Which company among Google, Apple, and Nvidia reported the largest profit margins in their third-quarter reports for 2023? or inquire about a specific company's performance over time, such as How does Apple's sales trend look over the past three years? These queries require evidence from multiple documents to formulate an answer. Due to the multifaceted nature of such queries, involving information from various sources, traditional similarity matching methods like cosine similarity between query and financial report chunk embeddings might not yield optimal results. We demonstrate this multi-hop retrieval process in Figure 1.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 1,
+          "x0": 305.476,
+          "y0": 68.60347196814155,
+          "x1": 526.3165731900003,
+          "y1": 294.75482410000006,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 2,
+          "x0": 70.866,
+          "y0": 520.6184719681415,
+          "x1": 289.138763712,
+          "y1": 557.0808241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-b1",
+      "page": 2,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "table",
+      "text": "Table 1: An example of a multi-hop query, including supporting evidence from two news articles, the paraphrased claim, the bridge-topic and bridge-entity, and the corresponding answer.\n\n| News source                | Fortune Magazine                                                                                                                                                                                                | The Sydney Morning Herald                                                                                                                                                                                       |\n|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| Evidence                   | Back then, just like today, home prices had boomed for years before Fed officials were ultimately forced to hike interest rates aggressively in an attempt to fight inflation.                                  | Postponements of such reports could complicate things for the Fed, which has insisted it will make upcoming decisions on interest rates based on what incoming data say about the economy.                      |\n| Claim                      | Federal Reserve officials were forced to aggressively hike interest rates to combat inflation after years of booming home prices.                                                                               | The Federal Reserve has insisted that it will base its upcoming decisions on interest rates on the incoming economic data.                                                                                      |\n| Bridge-Topic Bridge-Entity | Interest rate hikes to combat inflation Federal Reserve                                                                                                                                                         | Interest rate decisions based on economic data Federal Reserve                                                                                                                                                  |\n| Query                      | Does the article from Fortune suggest that the Federal Reserve's interest rate hikes are a response to past conditions, such as booming home prices, while The Sydney Morning Herald article indicates that the | Does the article from Fortune suggest that the Federal Reserve's interest rate hikes are a response to past conditions, such as booming home prices, while The Sydney Morning Herald article indicates that the |\n| Answer                     | Federal Reserve's future interest rate decisions will be Yes                                                                                                                                                    | based on incoming economic data?                                                                                                                                                                                |",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 2,
+          "x0": 69.64484819491597,
+          "y0": 614.43926485782,
+          "x1": 525.0672624360154,
+          "y1": 772.5905523576532,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-b2",
+      "page": 2,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "paragraph",
+      "text": "Table 1: An example of a multi-hop query, including supporting evidence from two news articles, the paraphrased claim, the bridge-topic and bridge-entity, and the corresponding answer.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 2,
+          "x0": 70.557,
+          "y0": 582.3837743929203,
+          "x1": 524.4132055999996,
+          "y1": 602.8906526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-b3",
+      "page": 2,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "paragraph",
+      "text": "However, existing RAG benchmarks, such as RGB (Chen et al., 2023) and RECALL (Liu et al., 2023), mainly evaluate a simple case where the answer of a query can be retrieved and solved using one single piece of evidence. None of these benchmarks assess the retrieval and reasoning capability of LLMs for complex multi-hop queries. To address this gap and make RAG benchmarking more closely resemble real-world scenarios, in this paper, we introduce MultiHop-RAG. To our knowledge, MultiHop-RAG is one of the first RAG datasets focusing specifically on multi-hop queries.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 2,
+          "x0": 70.473,
+          "y0": 356.39747196814164,
+          "x1": 290.9492379480002,
+          "y1": 514.8028241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-b4",
+      "page": 2,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "paragraph",
+      "text": "Based on the RAG queries commonly encountered in real-world scenarios, we first categorize multi-hop queries into four types: Inference query, Comparison query, Temporal query, and Null query. The first three types - Inference, Comparison, and Temporal - require the retrieval and analysis of evidence from multiple sources, encompassing tasks like inferring relationships, comparing data points, and sequencing events over time. The Null query represents a scenario where the query cannot be derived from the knowledge base. This category is crucial for assessing whether an LLM might hallucinate an answer to a multi-hop query when the retrieved text lacks relevance.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 2,
+          "x0": 70.506,
+          "y0": 165.07847196814157,
+          "x1": 291.0474853026,
+          "y1": 350.5818241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-b5",
+      "page": 2,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "paragraph",
+      "text": "We construct our RAG knowledge base using a collection of news articles. Using GPT-4 as a data generator, we then take an extensive procedure to construct a diverse set of multi-hop queries, each requiring the retrieval and reasoning over multiple documents. An example of query construction is shown in Table 1. First, we begin by extracting factual sentences from each news article as evidence. For example, an extracted piece of evidence from an article may state: \"Back then, just like today, home prices had boomed for years before Fed officials were ultimately forced to hike interest rates aggressively in an attempt to fight inflation.\" Second, we input each evidence piece into GPT-4, prompting it to rephrase the evidence into a claim. This claim is clarified with a disambiguated topic and entity. For instance, GPT-4 might rephrase the aforementioned evidence into: \"Federal Reserve officials were forced to aggressively hike interest rates to combat inflation after years of booming home prices\", identifying \"Interest rate hikes to combat inflation\" as the topic and \"Federal Reserve\" as the entity. These topics and entities act as bridges for constructing multi-hop queries, known as bridge-topic or bridge-entity. Next, we use GPT4 to generate specific multi-hop queries related to the same bridge-topic or bridge-entity, accompanied by the correct answers. Lastly, we undertake a validation step to ensure the data quality.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 2,
+          "x0": 70.866,
+          "y0": 68.60347196814155,
+          "x1": 289.13876371200007,
+          "y1": 159.2628241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 2,
+          "x0": 305.76,
+          "y0": 263.1834719681416,
+          "x1": 526.3518707807993,
+          "y1": 557.0808241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-b6",
+      "page": 2,
+      "section_path": [
+        "1 Introduction"
+      ],
+      "kind": "paragraph",
+      "text": "We demonstrate the benchmarking capabilities of MultiHop-RAG using two experiments, utilizing a RAG system implemented with LlamaIndex (Liu, 2022). The first experiment involves a comparison of different embedding models for retrieving relevant evidence for multi-hop queries. In the second experiment, we assess the reasoning and answering abilities of various state-of-the-art LLMs, including GPT-4, GPT-3.5, PaLM, Claude-2, Llama2-70B, and Mixtral-8x7B, for multi-hop queries when retrieved text is provided. The results from both experiments indicate that the current RAG implementations are inadequate for effectively retrieving and answering multi-hop queries. We publicly release this challenging MultiHop-RAG dataset and hope it will be a valuable resource for the community in developing and benchmarking RAG systems, thereby unleashing the great potential of generative AI in practice.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 2,
+          "x0": 305.869,
+          "y0": 68.60347196814155,
+          "x1": 526.2252379480005,
+          "y1": 254.10782410000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 3,
+          "x0": 70.473,
+          "y0": 703.6054719681416,
+          "x1": 290.94111099600013,
+          "y1": 767.1668241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b1",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries"
+      ],
+      "kind": "paragraph",
+      "text": "2 RAG with multi-Hop queries",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 70.866,
+          "y0": 678.5753632000001,
+          "x1": 236.58898240000008,
+          "y1": 689.3230880000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b2",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.1 Retrieval-augmented Generation (RAG)"
+      ],
+      "kind": "paragraph",
+      "text": "2.1 Retrieval-augmented Generation (RAG)",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 70.866,
+          "y0": 657.1449981000001,
+          "x1": 282.3825399,
+          "y1": 666.9522790000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b3",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.1 Retrieval-augmented Generation (RAG)"
+      ],
+      "kind": "paragraph",
+      "text": "In an RAG application, we utilize an external corpus, denoted as D, which comprises multiple documents and serves as the knowledge base. Each document within this corpus, represented as di ∈ D, is segmented into a set of chunks.These chunks are then transformed into vector representations using an embedding model and stored in an embedding database. Given a user query q, the system typically retrieves the top-K chunks that best match the query. These chunks constitute the retrieval set for query q, represented as Rq = {r1, r2, ..., rK}. The retrieved chunks, combined with the query and an optional prompt, are then fed into an LLM to generate a final answer, following the format: LLM(q, Rq, prompt) → answer.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 70.528,
+          "y0": 448.5123080832853,
+          "x1": 291.0428205,
+          "y1": 648.4608241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b4",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.2 Multi-Hop Query"
+      ],
+      "kind": "paragraph",
+      "text": "2.2 Multi-Hop Query",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 70.86600000000001,
+          "y0": 425.9759981,
+          "x1": 177.53517980000004,
+          "y1": 435.78327900000005,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b5",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.2 Multi-Hop Query"
+      ],
+      "kind": "paragraph",
+      "text": "We define a multi-hop query as one that requires retrieving and reasoning over multiple pieces of supporting evidence to provide an answer. In other words, for a multi-hop query q, the chunks in the retrieval set Rq collectively provide an answer to q. For example, the query \"Which company among Google, Apple, and Nvidia reported the largest profit margins in their third-quarter reports for 2023?\" requires 1) retrieving relevant pieces of evidence related to profit margins from the reports of the three companies; 2) generating an answer by comparing and reasoning from the multiple pieces of retrieved evidence. This differs from a singlehop query such as \"What is Google's profit margin in the third-quarter reports for 2023,\" where the answer can be directly derived from a single piece of evidence.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 70.353,
+          "y0": 191.14047196814158,
+          "x1": 290.94138339600005,
+          "y1": 417.2918241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b6",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.2 Multi-Hop Query"
+      ],
+      "kind": "paragraph",
+      "text": "Based on the queries commonly used in realworld RAG systems, we identify four types of multi-hop queries. For each type, we present a hypothetical query within the context of a financial RAG system, where the knowledge base consists of a collection of annual reports.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 70.473,
+          "y0": 109.5484719681416,
+          "x1": 290.94564703599997,
+          "y1": 186.65882409999995,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b7",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.2 Multi-Hop Query"
+      ],
+      "kind": "paragraph",
+      "text": "Inference query: For such a query q, the answer is deduced through reasoning from the retrieval set Rq. An example of an inference query might be: Which report discusses the supply chain risk of Apple, the 2019 annual report or the 2020 annual report?",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 70.866,
+          "y0": 67.70830808328526,
+          "x1": 289.3143354460001,
+          "y1": 105.49227899999994,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 3,
+          "x0": 305.476,
+          "y0": 730.8605437,
+          "x1": 524.413782448,
+          "y1": 767.3522788,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b8",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.2 Multi-Hop Query"
+      ],
+      "kind": "paragraph",
+      "text": "Comparison query: For such a query q, the answer requires a comparison of evidence within the retrieval set Rq. For instance, a comparison query might ask: Did Netflix or Google report higher revenue for the year 2023?\"",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 306.142,
+          "y0": 660.4624719681416,
+          "x1": 526.2176675199998,
+          "y1": 724.449279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b9",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.2 Multi-Hop Query"
+      ],
+      "kind": "paragraph",
+      "text": "Temporal query: For such a query q, the answer requires an analysis of the temporal information of the retrieved chunks. For example, a temporal query may ask: Did Apple introduce the AirTag tracking device before or after the launch of the 5th generation iPad Pro?",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 305.782,
+          "y0": 576.8295436999999,
+          "x1": 524.5987753096999,
+          "y1": 654.2082790000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b10",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.2 Multi-Hop Query"
+      ],
+      "kind": "paragraph",
+      "text": "Null query: For such as query q, the answer cannot be derived from the retrieved set Rq. We include the null query to assess the generation quality, especially regarding the issue of hallucination. For a null query, even though a retrieved set is provided, an LLM should produce a null response instead of hallucinating an answer. For example, assuming ABCD is a non-existent company, a null query might ask: What are the sales of company ABCD as reported in its 2022 and 2023 annual reports?",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 306.142,
+          "y0": 438.8415437,
+          "x1": 526.2189761245997,
+          "y1": 570.417279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b11",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.3 Evaluation Metrics"
+      ],
+      "kind": "paragraph",
+      "text": "2.3 Evaluation Metrics",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 306.142,
+          "y0": 407.6389981,
+          "x1": 419.9675494000001,
+          "y1": 417.446279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b12",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.3 Evaluation Metrics"
+      ],
+      "kind": "paragraph",
+      "text": "An RAG system handling multi-hop queries can be assessed from two key aspects: retrieval evaluation and generation evaluation.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 305.749,
+          "y0": 358.1274719681416,
+          "x1": 524.4103458540004,
+          "y1": 394.5898241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b13",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.3 Evaluation Metrics"
+      ],
+      "kind": "paragraph",
+      "text": "Retrieval Evaluation: Evidently, the quality of the retrieval set Rq determines the final generation quality. We compare the retrieved set with the ground truth evidence associated with each query, except for the null queries, as they have no evidence to derive from. Assuming the topK chunks are retrieved, i.e., |Rq| = K, we use retrieval evaluation metrics including Mean Average Precision at K (MAP@K), Mean Reciprocal Rank at K (MRR@K), and Hit Rate at K (Hit@K). MAP@K measures the average top-K retrieval precision across all queries. MRR@K calculates the average of the reciprocal ranks of the first relevant chunk for each query, considering the top-K retrieved set. Hit@K metric measures the fraction of evidence that appears in the top-K retrieved set.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 305.684,
+          "y0": 138.84447196814165,
+          "x1": 526.3221434833,
+          "y1": 351.87227900000005,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-b14",
+      "page": 3,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.3 Evaluation Metrics"
+      ],
+      "kind": "paragraph",
+      "text": "Response Evaluation: Since the multi-hop query requires reasoning over multiple pieces of retrieved chunks, we can also evaluate the reasoning capability of the LLM by comparing the LLM response with the ground truth answer of the query.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 3,
+          "x0": 306.142,
+          "y0": 68.60347196814155,
+          "x1": 526.3214562100003,
+          "y1": 132.590279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b1",
+      "page": 4,
+      "section_path": [
+        "2 RAG with multi-Hop queries",
+        "2.3 Evaluation Metrics"
+      ],
+      "kind": "figure_caption",
+      "text": "Figure 2: MultiHop-RAG Construction Pipeline.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 82.9,
+          "y0": 493.0447743929203,
+          "x1": 277.10096180000005,
+          "y1": 501.59665259999997,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b2",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG"
+      ],
+      "kind": "paragraph",
+      "text": "3 A Benchmarking Dataset: MultiHop-RAG",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 70.866,
+          "y0": 445.30836320000003,
+          "x1": 221.62107200000003,
+          "y1": 470.00408799999997,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b3",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG"
+      ],
+      "kind": "paragraph",
+      "text": "In this section, we provide detailed information on the construction of the MultiHop-RAG dataset. Specifically, we describe the process of creating a set of multi-hop queries, along with the corresponding ground truth evidence sets and answers derived from a collection of news articles.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 70.866,
+          "y0": 357.1604719681416,
+          "x1": 291.03792893100007,
+          "y1": 434.27082409999997,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b4",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "3.1 MultiHop-RAG Construction",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 70.866,
+          "y0": 335.0319981,
+          "x1": 232.6915894,
+          "y1": 344.83927900000003,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b5",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Step 1: Dataset Collection. We download a news dataset using the mediastack API 1 , a REST API interface delivering worldwide news data. The news data source comprises various English-language websites covering a range of news categories: entertainment, business, sports, technology, health, and science. To mimic real-world RAG scenarios, where the knowledge base data, such as an enterprise's internal data, may differ from the LLMs' training data, we select news articles published from September 26, 2023, to December 26, 2023. This timeframe extends beyond the knowledge cutoff of some widely-used LLMs, including ChatGPT and LLaMA, as of the time of writing. This selection also helps in teasing out the possibility of the underlying LLM having been exposed to these news articles. We only keep articles with a token length greater than or equal to 1,024. Every news article is paired with metadata, including the title, publish date, author, category, URL, and news source.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 70.473,
+          "y0": 87.23647196814159,
+          "x1": 291.04292529880024,
+          "y1": 327.36227900000006,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 4,
+          "x0": 306.142,
+          "y0": 730.7034719681416,
+          "x1": 524.4077818880003,
+          "y1": 767.1668241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b6",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "1 https://mediastack.com/",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 83.519,
+          "y0": 69.00638450973452,
+          "x1": 172.43785920000008,
+          "y1": 78.56641760000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b7",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Step 2: Evidence Extraction. For each article, we extract factual or opinion sentences using a trained language model 2 . These factual sentences are later used as evidence for answering multi-hop queries. We retain only those news articles containing evidence that may have overlapping keywords with other news articles. This allows us to later create multi-hop queries where the answer's evidences are drawn from multiple sources.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 305.629,
+          "y0": 607.5504719681416,
+          "x1": 526.3236489390998,
+          "y1": 725.734279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b8",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Step 3: Claim, Bridge-Entity, Bridge-Topic Generation. Our goal is to use GPT-4 to automatically generate high-quality multi-hop queries using the evidence set. However, the raw evidence obtained from Step 2 is not ideal for query generation due to inconsistency in linguistic structure. For example, some pieces of evidence use pronouns to refer to subjects and lack the actual entity in the text. To address this, we employ GPT-4 to paraphrase the evidence, which we refer to as claims, given the original evidence and its context. To ensure consistency between the generated claim and the evidence, we further perform fact-checking using the UniEval (Zhong et al., 2022) framework to verify the alignment between the evidence and claim. Appendix A presents the prompt used for GPT-4 for claim generation.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 305.749,
+          "y0": 376.00347196814164,
+          "x1": 526.3175289340003,
+          "y1": 602.580279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b9",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Bridge-Entity and Bridge-Topic: The shared entity or topic across pieces of evidence is referred to as the bridge-entity or bridge-topic. These bridgeentities or bridge-topics can be used to link different pieces of evidence from which a multi-hop query's answer is derived. For example, in a claim such as \"Google reports its third-quarter results for 2023, showcasing a detailed overview of its financial performance, including revenue growth, profit margins\", the term profit margin can be viewed as a bridge-topic and the term Google can be viewed as a bridge-entity that links the different pieces of evidence. We prompt GPT-4 to identify the bridgeentity and bridge-topic for each claim. Appendix A also presents the prompt used for GPT-4 for bridge generation.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 305.869,
+          "y0": 158.0054719681416,
+          "x1": 526.2252379480001,
+          "y1": 371.033279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b10",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Step 4: Query and Answer Generation. In this step, we leverage the bridge-entity or bridge-topic to generate multi-hop queries. Specifically, we first group the claims having the same bridge-entity or bridge-topic into a claim set. We restrict the claim set to have at least two claims but no more than four claims. For each type of query, we feed the claim set to GPT-4 and prompt it with an instruction to generate a query with information from each claim. Below, we explain the specifications for different multi-hop query types. In the construction of each query, we also include the source of the news article where the supporting evidence is associated with to mimic real-world RAG scenarios. Appendix A presents the prompts used for GPT-4 for query generation.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 306.142,
+          "y0": 102.59847196814155,
+          "x1": 524.5989311381999,
+          "y1": 153.03627900000004,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 5,
+          "x0": 70.473,
+          "y0": 608.7614719681416,
+          "x1": 291.04545621000017,
+          "y1": 767.1668241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b11",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "2 https://huggingface.co/lighteternal/fact-or-opinion-xlmr-",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 318.794,
+          "y0": 78.96938450973448,
+          "x1": 525.9209990784009,
+          "y1": 88.52941759999999,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-b12",
+      "page": 4,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "el",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 4,
+          "x0": 306.142,
+          "y0": 69.00638450973452,
+          "x1": 312.61574079999997,
+          "y1": 76.70312639999997,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b1",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Inference Query: These queries are formulated by synthesizing the various characterizations of the bridge-entity across multiple claims, with the final answer being the identification of the entity itself.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 70.866,
+          "y0": 552.2164719681416,
+          "x1": 289.13494060350024,
+          "y1": 602.654279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b2",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Comparison Query: These queries are structured to compare the similarities and differences related to the bridge entity or topic. The resultant answer to such queries is typically a definitive \"yes\" or \"no\", based on the comparison.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 70.866,
+          "y0": 482.1224719681416,
+          "x1": 291.0775289640002,
+          "y1": 546.109279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b3",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Temporal Query: These queries explore the temporal ordering of events across different points in time. The answer to such queries is typically a \"yes\" or \"no\" or a single temporal indicator word like \"before\" or \"after\".",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 69.415,
+          "y0": 412.0294719681416,
+          "x1": 289.13876371199996,
+          "y1": 476.015279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b4",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Null Query: Null query is a query whose answer cannot be derived from the retrieved set. To create null queries, we generate multi-hop queries using entities that do not exist in the existing bridgeentities. To add complexity, we also include fictional news source metadata when formulating these questions, ensuring that the questions do not reference any contextually relevant content from the knowledge base. The answer to the null query should be \"insufficient information\" or similar.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 70.866,
+          "y0": 274.1894719681417,
+          "x1": 290.949237948,
+          "y1": 405.922279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b5",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Step 5: Quality Assurance. Finally, we use two approaches to reassure the dataset quality. First, we manually review a subset sample of the generated multi-hop queries, their corresponding evidence sets, and the final answers. The results of the manual examination indicate a high degree of accuracy and data quality. Second, we utilize GPT-4 to assess each example in the dataset against the following criteria: 1) The generated query must utilize all provided evidence in formulating the response; 2) The query should be answerable solely based on the provided evidence; 3) The response to the generated query should be either a single word or a specific entity; 4) The query must conform to its designated query type.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 70.866,
+          "y0": 68.60347196814155,
+          "x1": 290.9492379479999,
+          "y1": 268.0822790000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b6",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "table",
+      "text": "Table 2: Descriptive statistics of the news article knowledge base in MultiHop-RAG.\n\n| Category      |   Avg. Tokens |   Entry Count |\n|---------------|---------------|---------------|\n| technology    |        2262.3 |           172 |\n| entertainment |        2084.3 |           114 |\n| sports        |        2030.6 |           211 |\n| science       |        1745.5 |            21 |\n| business      |        1723.8 |            81 |\n| health        |        1481.1 |            10 |\n| total         |        2046.5 |           609 |",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 305.2568159472574,
+          "y0": 655.0629243206467,
+          "x1": 522.2441579299004,
+          "y1": 772.1337257543822,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b7",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Table 2: Descriptive statistics of the news article knowledge base in MultiHop-RAG.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 305.833,
+          "y0": 622.9437743929203,
+          "x1": 526.0618520560006,
+          "y1": 643.4506526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b8",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "table",
+      "text": "Table 3: The distribution of query types in MultiHopRAG.\n\n| Query Category   |   Entry Count | Percentage   |\n|------------------|---------------|--------------|\n| Inference Query  |           816 | 31.92%       |\n| Comparison Query |           856 | 33.49%       |\n| Temporal Query   |           583 | 22.81%       |\n| Null Query       |           301 | 11.78%       |\n| Total            |         2,556 | 100.00 %     |",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 305.142940775212,
+          "y0": 527.064771035165,
+          "x1": 522.7122165867338,
+          "y1": 609.6598600303305,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b9",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.1 MultiHop-RAG Construction"
+      ],
+      "kind": "paragraph",
+      "text": "Table 3: The distribution of query types in MultiHopRAG.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 305.833,
+          "y0": 495.2757743929203,
+          "x1": 526.0606565439994,
+          "y1": 515.7826526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b10",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.2 Descriptive Statistics"
+      ],
+      "kind": "paragraph",
+      "text": "3.2 Descriptive Statistics",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 306.142,
+          "y0": 459.73099809999997,
+          "x1": 427.72391950000025,
+          "y1": 469.538279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b11",
+      "page": 5,
+      "section_path": [
+        "3 A Benchmarking Dataset: MultiHop-RAG",
+        "3.2 Descriptive Statistics"
+      ],
+      "kind": "paragraph",
+      "text": "The MultiHop-RAG dataset contains six different types of news articles, covering 609 distinct news, with an average of 2,046 tokens. The distribution of the news categories is shown in Table 2. MultiHopRAG contains four types of multi-hop queries and the distribution of these queries is shown in Table 3. In total, about 88% of queries in the dataset are non-null queries where answers can be retrieved and reasoned from the knowledge base. In addition, the form of queries exhibits considerable diversity. Approximately 27% of interrogative queries start with \"does,\" around 15% initiate with \"what,\" a similar proportion start \"which,\" and 14% begin with \"who,\" with the remainder incorporating a small percentage of other interrogative words such as \"when.\" Moreover, the number of evidence required to answer a multi-hop query varies. Table 4 shows the distribution of evidence numbers for each query in the dataset. Around 42% of queries can be answered using two pieces of evidence, while approximately 30% and 15% of queries can be answered using three or four pieces of evidence, respectively.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 305.749,
+          "y0": 143.33547196814163,
+          "x1": 526.3232889388003,
+          "y1": 450.7818241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b12",
+      "page": 5,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG"
+      ],
+      "kind": "paragraph",
+      "text": "4 Benchmarking RAG system using MultiHop-RAG",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 306.142,
+          "y0": 103.89536320000002,
+          "x1": 496.44487359999994,
+          "y1": 128.591088,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-b13",
+      "page": 5,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG"
+      ],
+      "kind": "paragraph",
+      "text": "MultiHop-RAG can be used as a benchmark for various RAG-related tasks. Broadly speaking, RAGrelated tasks can be categorized as retrieval-related tasks and generation-related tasks. A retrievalrelated task focuses on retrieving relevant text from the knowledge base, while a generation-related task focuses on generating high-quality responses given the retrieved text. In this section, we showcase two use cases for each task where MultiHop-RAG can be employed.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 5,
+          "x0": 306.142,
+          "y0": 68.60347196814155,
+          "x1": 526.2252379480003,
+          "y1": 91.51682410000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 6,
+          "x0": 70.866,
+          "y0": 528.7624719681415,
+          "x1": 290.9443076040001,
+          "y1": 633.1562788,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b1",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG"
+      ],
+      "kind": "table",
+      "text": "Table 4: The distribution of the number of evidence required to answer multi-hop queries in MultiHop-RAG.\n\n| Num. of Evidence Needed   |   Count | Percentage   |\n|---------------------------|---------|--------------|\n| 0 (Null Query)            |     301 | 11.78%       |\n| 2                         |    1078 | 42.18%       |\n| 3                         |     779 | 30.48%       |\n| 4                         |     398 | 15.56%       |\n| Total                     |   2,556 | 100.00 %     |",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 70.08916253723554,
+          "y0": 691.719633837086,
+          "x1": 287.1716341804658,
+          "y1": 772.2388527046983,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b2",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG"
+      ],
+      "kind": "paragraph",
+      "text": "Table 4: The distribution of the number of evidence required to answer multi-hop queries in MultiHop-RAG.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 70.557,
+          "y0": 659.8397743929203,
+          "x1": 289.13540788800015,
+          "y1": 680.3466526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b3",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.1 Retrieval-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "4.1 Retrieval-related Task",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 70.866,
+          "y0": 503.6479981,
+          "x1": 199.06974319999998,
+          "y1": 513.455279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b4",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.1 Retrieval-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "An important design choice in an RAG system is the selection of the embedding model. An embedding model converts data into numerical vectors and subsequently stores these vectors in embedding databases. In this experiment, we evaluate different embedding models by examining their retrieval quality.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 70.473,
+          "y0": 403.3394719681416,
+          "x1": 290.9497179484,
+          "y1": 493.9988241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b5",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.1 Retrieval-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "Experiment Setup: We implement an RAG system using the LlamaIndex framework (Liu, 2022). We partition the documents in the MultiHop-RAG knowledge base into chunks, each consisting of 256 tokens. We then convert the chunks using an embedding model and save the embeddings into a vector database. Similarly, in the retrieval step, we convert a query using the same embedding model and retrieve the top-K most relevant chunks that have the highest cosine similarity with the query embedding. In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023). NULL queries are excluded in this experiment because there is no matching evidence to the query. Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023). After retrieving 20 related chunks using the embedding model, we further select the top-K chunks using the Reranker.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 70.353,
+          "y0": 90.92447196814157,
+          "x1": 291.04545621000005,
+          "y1": 398.797279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 6,
+          "x0": 306.142,
+          "y0": 744.2534719681415,
+          "x1": 524.4103127991998,
+          "y1": 767.1668241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b6",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.1 Retrieval-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "3 https://www.voyageai.com/",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 83.519,
+          "y0": 69.00638450973452,
+          "x1": 185.2777440000001,
+          "y1": 78.56641760000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b7",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.1 Retrieval-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "Experiment Result: Table 5 shows the retrieval result of using different embedding models. It shows that there is still a significant gap in retrieving relevant evidence for the multi-hop queries. While Rerank can effectively improve retrieval relevance, the highest Hits@10 is only 0.7467 when the Reranker technique is used. Moreover, the drop in the highest Hits@4 to 0.6625 is worrisome. In practical RAG systems, the underlying LLM often has a context window limit. As a result, the number of retrieved chunks is usually restricted to a small number. The low values of the retrieval metrics highlight the challenges in retrieving relevant pieces of evidence for multi-hop queries when using direct similarity matching between the multihop query and text chunks.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 305.629,
+          "y0": 525.9834719681415,
+          "x1": 526.3175289340004,
+          "y1": 739.0112790000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b8",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "4.2 Generation-related Task",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 306.142,
+          "y0": 498.4459981,
+          "x1": 444.32756970000014,
+          "y1": 508.253279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b9",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "The underlying LLMs play a crucial role in generating responses in an RAG system. In this experiment, we evaluate the quality of generated responses under two different settings. In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM. In the second setting, we use the ground-truth evidence associated with each query as the retrieved text for the LLM. This setting represents a ceiling performance for testing the LLM's response capabilities, as it utilizes the actual evidences.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 305.804,
+          "y0": 315.45347196814157,
+          "x1": 526.2243291379999,
+          "y1": 487.4088241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b10",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "Experiment Setup: In the first experiment, we retrieve top-6 chunks so that the total length of the retrieved text does not exceed 2,048. All queries in MultiHop-RAG are tested in the experiment. In the second experiment, since the null queries do not have associated evidence, we exclude this type of query in the experiment. For the LLMs used in the experiment, we consider state-of-theart commercial models, including GPT-4 (OpenAI, 2023), GPT-3.5, Claude-2 (Anthropic, 2023), and Google-PaLM (Google, 2023). We obtain answers using the provided API of the respective models. We also assess some open-source models, including Mixtral-8x7b-instruct (Jiang et al., 2024) and Llama-2-70b-chat-hf (Touvron et al., 2023).",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 305.629,
+          "y0": 110.73347196814154,
+          "x1": 526.3175289340003,
+          "y1": 310.21227899999997,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-b11",
+      "page": 6,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "Experiment Results: Table 6 shows the response accuracy of different LLMs. First, we can see that the response accuracy rate using the retrieved chunks is not satisfactory, with the state-of-theart GPT-4 model achieving only 0.56 accuracy. This is expected, because the retrieval component falls short in retrieving relevant evidences from the knowledge base. Second, even when we provide the LLM with the ground-truth evidences, we can see that the response accuracy is far from being perfect. Open source LLM such as Llama02-70B and Mixtral-8x7B only achieve an accuracy of 0.32 and 0.36 respectively. GPT-4 achieves strong reasoning capability with an accuracy of 0.89, followed by the second-based LLM Google-PaLM with an accuracy of 0.74.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 6,
+          "x0": 306.142,
+          "y0": 68.60347196814155,
+          "x1": 524.4147637120002,
+          "y1": 105.49227899999994,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 7,
+          "x0": 70.528,
+          "y0": 288.83447196814166,
+          "x1": 291.04152893400004,
+          "y1": 460.7898241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-b1",
+      "page": 7,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "table",
+      "text": "Table 5: Retrieval performance of different embedding models.\n\n| Embedding                  |   Without Reranker - MRR@10 |   Without Reranker - MAP@10 |   Without Reranker - Hits@10 |   Without Reranker - Hits@4 |   With bge-reranker-large - MRR@10 |   With bge-reranker-large - MAP@10 |   With bge-reranker-large - Hits@10 |   With bge-reranker-large - Hits@4 |\n|----------------------------|-----------------------------|-----------------------------|------------------------------|-----------------------------|------------------------------------|------------------------------------|-------------------------------------|------------------------------------|\n| text-embedding-ada-002     |                      0.4203 |                      0.3431 |                       0.6381 |                       0.504 |                             0.5477 |                             0.4625 |                              0.7059 |                             0.6169 |\n| text-search-ada-query-001  |                      0.4203 |                      0.3431 |                       0.6399 |                      0.5031 |                             0.5483 |                             0.4625 |                              0.7064 |                             0.6174 |\n| llm-embedder               |                      0.2558 |                      0.1725 |                       0.4499 |                      0.3189 |                              0.425 |                             0.3059 |                              0.5478 |                             0.4756 |\n| bge-large-en-v1.5          |                      0.4298 |                      0.3423 |                       0.6718 |                      0.5221 |                              0.563 |                             0.4759 |                              0.7183 |                             0.6364 |\n| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |\n| intfloat/e5-base-v2        |                      0.1843 |                      0.1161 |                       0.3556 |                      0.2334 |                             0.3237 |                             0.2165 |                              0.4176 |                             0.3716 |\n| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |\n| hkunlp/instructor-large    |                      0.3458 |                       0.265 |                       0.5717 |                      0.4229 |                             0.5115 |                             0.4118 |                               0.659 |                             0.5775 |",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 7,
+          "x0": 70.03653032274694,
+          "y0": 647.6746989805172,
+          "x1": 522.5467683977985,
+          "y1": 771.9781827228935,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-b2",
+      "page": 7,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "Table 5: Retrieval performance of different embedding models.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 7,
+          "x0": 171.517,
+          "y0": 626.7407743929203,
+          "x1": 423.4512287999998,
+          "y1": 635.2926526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-b3",
+      "page": 7,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "table",
+      "text": "Table 6: Generation accuracy of LLMs.\n\n| Models                |   Accuracy - Retrieved Chunk |   Accuracy - Ground-truth Chunk |\n|-----------------------|------------------------------|---------------------------------|\n| GPT-4                 |                         0.56 |                            0.89 |\n| ChatGPT               |                         0.44 |                            0.57 |\n| Llama-2-70b-chat-hf   |                         0.28 |                            0.32 |\n| Mixtral-8x7B-Instruct |                         0.32 |                            0.36 |\n| Claude-2.1            |                         0.52 |                            0.56 |\n| Google-PaLM           |                         0.47 |                            0.74 |",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 7,
+          "x0": 70.40387376618865,
+          "y0": 513.5228392304264,
+          "x1": 287.8928334432512,
+          "y1": 605.7294653662819,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-b4",
+      "page": 7,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "Table 6: Generation accuracy of LLMs.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 7,
+          "x0": 100.897,
+          "y0": 492.98077439292035,
+          "x1": 258.79424740000013,
+          "y1": 501.5326526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-b5",
+      "page": 7,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "paragraph",
+      "text": "Figure 3 shows the detailed results of different query types for GPT-4 and Mixtral-8x7B-instruct. Both models show relatively high robustness on null queries, meaning they are generally good at determining when a query cannot be answered based on the retrieved text. This is encouraging because one benefit of RAG is to mitigating the LLM hallucination issue by augmenting LLM with retrieval knowledge. However, Mixtral-8x7B model performs significantly worse than the GPT-4 in comparison and temporal queries. Upon reviewing the incorrect responses, we find that Mixtral-8x7B fails to accurately handle logical negation, leading to misinterpretation of statements and thus a low performance in the comparison queries. In addition, Mixtral-8x7B often fails to correctly identify the chronological order of events, which is crucial for answering temporal queries where timing is a key factor. Taken together, this experiment demonstrates that there is still room for improvement in the reasoning capabilities of LLMs, particularly those that are open-source, for multi-hop queries.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 7,
+          "x0": 70.866,
+          "y0": 68.60347196814155,
+          "x1": 291.0479434847998,
+          "y1": 281.2058241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 7,
+          "x0": 306.142,
+          "y0": 284.70947196814166,
+          "x1": 526.2180597602,
+          "y1": 361.8198241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-b6",
+      "page": 7,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.2 Generation-related Task"
+      ],
+      "kind": "figure_caption",
+      "text": "Figure 3: Generation accuracy for different query types.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 7,
+          "x0": 306.142,
+          "y0": 387.1607743929203,
+          "x1": 524.4114078879998,
+          "y1": 395.71265259999996,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-b7",
+      "page": 7,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.3 Other Use Cases"
+      ],
+      "kind": "paragraph",
+      "text": "4.3 Other Use Cases",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 7,
+          "x0": 306.142,
+          "y0": 262.2399981,
+          "x1": 407.64026640000014,
+          "y1": 272.047279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-b8",
+      "page": 7,
+      "section_path": [
+        "4 Benchmarking RAG system using MultiHop-RAG",
+        "4.3 Other Use Cases"
+      ],
+      "kind": "paragraph",
+      "text": "Beyond embedding models and LLM generation, there are other areas worth exploring. For example, query decomposition is a widely utilized technique in RAG frameworks, such as LLamaIndex. This process involves breaking down the query into smaller segments; it targets a single document for retrieval and integrates the information subsequently, thereby potentially enhancing retrieval accuracy. Another advanced and promising approach involves building LLM-based agents that can automatically plan and execute multi-hop queries, such as AutoGPT (Gravitas, 2023). Another area of interest is the hybrid retrieval approach, which combines keyword and embedding matching techniques. We believe that there are many potential areas for enhancing RAG's performance on multihop queries, and the curated dataset MultiHopRAG can be a valuable resource to the community.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 7,
+          "x0": 305.804,
+          "y0": 68.60347196814155,
+          "x1": 526.317528934,
+          "y1": 254.10782410000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 8,
+          "x0": 70.866,
+          "y0": 717.1544719681416,
+          "x1": 291.0468962111999,
+          "y1": 767.1668241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p8-b1",
+      "page": 8,
+      "section_path": [
+        "5 Related Work"
+      ],
+      "kind": "paragraph",
+      "text": "5 Related Work",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 8,
+          "x0": 70.866,
+          "y0": 689.3063632,
+          "x1": 159.9561504,
+          "y1": 700.054088,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p8-b2",
+      "page": 8,
+      "section_path": [
+        "5 Related Work"
+      ],
+      "kind": "paragraph",
+      "text": "RAG Evaluation: As RAG systems gain increasing popularity, a variety of RAG benchmarking datasets and evaluation tools have been developed. For instance, RGB (Chen et al., 2023) and RECALL (Liu et al., 2023) evaluate the performance of LLMs in generating responses for RAG systems under conditions involving noisy, integrative, and counterfactual queries. However, both datasets primarily focus on evaluating the generation aspect of RAG systems without specifically addressing their retrieval accuracy. In addition, recent advancements have been made in automated RAG evaluation tools, such as ARES (Saad-Falcon et al., 2023) and RAGAS (Es et al., 2023). These tools utilize LLMs to automatically assess the quality of RAG generation, yet they do not introduce benchmarking datasets. Our work introduces one of the first RAG benchmarking datasets, consisting of a knowledge base, a large collection of multi-hop queries, their ground-truth answers, and the associated supporting evidence, thereby complementing existing RAG evaluations.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 8,
+          "x0": 70.593,
+          "y0": 381.3454719681416,
+          "x1": 291.04728893880014,
+          "y1": 675.668279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p8-b3",
+      "page": 8,
+      "section_path": [
+        "5 Related Work"
+      ],
+      "kind": "paragraph",
+      "text": "Retrieval datasets: Apart from the context of RAG, several benchmarking datasets exist for information retrieval evaluation. The FEVER (Fact Extraction and VERification) dataset, for instance, contains claims classified as Supported, Refuted, or NotEnoughInfo by the given Wikipedia article (Thorne et al., 2018). Similarly, the SciFact dataset comprises scientific claims paired with evidencecontaining abstracts (Wadden et al., 2020). However, the claims in both datasets are single-hop statements, and the supporting evidence is from one single article, in contrast to the multi-hop queries discussed in this paper. Another dataset, HoVer, involves claims that require extracting and reasoning from multiple Wikipedia articles (Jiang et al., 2020). However, unlike our dataset, HoVer focuses solely on classifying claims as either supported or not supported by the articles without evaluating an LLM generation step. Moreover, in HoVer, the Wikipedia articles from which evidence is drawn are given for claim verification, which is significantly different from our setting, where relevant pieces of evidence need to be extracted from a large knowledge base. Separately, (Kamalloo et al., 2023) evaluates a range of commercial embedding APIs for information retrieval, but this evaluation is not contextualized within the framework of RAG systems either.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 8,
+          "x0": 70.353,
+          "y0": 68.60347196814155,
+          "x1": 290.9491070387999,
+          "y1": 376.475279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 8,
+          "x0": 305.749,
+          "y0": 703.6054719681416,
+          "x1": 525.7762193920004,
+          "y1": 767.1668241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p8-b4",
+      "page": 8,
+      "section_path": [
+        "5 Related Work"
+      ],
+      "kind": "paragraph",
+      "text": "Multi-document QA datasets: Questionanswering (QA) is a fundamental task in NLP, and several popular benchmarks, such as HotpotQA (Yang et al., 2018), MultiRC (Khashabi et al., 2018), and 2WikiMultiHopQA (Ho et al., 2020), aim to achieve QA from multiple sources of documents. This task is similar to our multi-hop query RAG task, as both involve reasoning from multiple sources of information. However, these datasets primarily focus on assessing a model's reasoning skills, and they do not emphasize the retrieval of evidence from a knowledge base. Additionally, their primary data sources Wikipedia, significantly overlap with the training data of most existing LLMs. If we use these sources for benchmarking RAG systems, there is a potential concern that LLM responses might rely on training knowledge rather than reasoning from the retrieved knowledge base.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 8,
+          "x0": 305.749,
+          "y0": 445.88547196814164,
+          "x1": 526.3175289340005,
+          "y1": 699.560279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p8-b5",
+      "page": 8,
+      "section_path": [
+        "6 Conclusion"
+      ],
+      "kind": "paragraph",
+      "text": "6 Conclusion",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 8,
+          "x0": 306.142,
+          "y0": 420.8953632,
+          "x1": 381.2087007999999,
+          "y1": 431.643088,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p8-b6",
+      "page": 8,
+      "section_path": [
+        "6 Conclusion"
+      ],
+      "kind": "paragraph",
+      "text": "In this work, we introduce MultiHop-RAG, a novel and unique dataset designed for queries that require retrieval and reasoning from multiple pieces of supporting evidence. These types of multi-hop queries represent user queries commonly encountered in real-world scenarios. MultiHop-RAG consists of a knowledge base, a large collection of multi-hop queries, their ground-truth answers, and the associated supporting evidence. This paper details the creation process of MultiHop-RAG, employing a hybrid approach that integrates human effort with GPT-4. Additionally, we explore two use cases of MultiHop-RAG in the benchmarking of RAG systems, thereby highlighting the potential applications of this dataset. By publicly releasing MultiHop-RAG, we aim to provide a valuable resource to the community, contributing to the advancement and benchmarking of RAG systems.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 8,
+          "x0": 305.869,
+          "y0": 169.17447196814157,
+          "x1": 526.2250743115001,
+          "y1": 408.8758241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p8-b7",
+      "page": 8,
+      "section_path": [
+        "6 Conclusion",
+        "Limitations"
+      ],
+      "kind": "paragraph",
+      "text": "Limitations",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 8,
+          "x0": 306.14200000000005,
+          "y0": 144.1843632,
+          "x1": 365.26046399999996,
+          "y1": 154.93208800000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p8-b8",
+      "page": 8,
+      "section_path": [
+        "6 Conclusion",
+        "Limitations"
+      ],
+      "kind": "paragraph",
+      "text": "This work has several limitations that can be improved in future research. First, our ground truth answers are restricted to simple responses such as \"yes\", \"no\", entity names, or temporal indicators like \"before\" or \"after\" to facilitate the use of a straightforward accuracy metric for evaluating generation performance. Future work could consider allowing free text as answers and employing more sophisticated metrics to assess generation quality. Second, the current dataset limits supporting evidence for a query to a maximum of four pieces. Future work can extend the dataset by including queries that require retrieving and reasoning from even more evidence. Lastly, while our experiments utilize a basic RAG framework using LlamaIndex, future work could involve evaluating the answering of multi-hop queries using more advanced RAG frameworks or LLM-agent frameworks.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 8,
+          "x0": 304.691,
+          "y0": 68.60347196814155,
+          "x1": 526.2243291380001,
+          "y1": 132.16482410000003,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 595.2114719681416,
+          "x1": 291.04799803029994,
+          "y1": 767.1668241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b1",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "References",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 557.9753632000001,
+          "x1": 126.4098592,
+          "y1": 568.7230880000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b2",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Anthropic. 2023. Claude 2.1 (May version). https: //api.anthropic.com/v1/messages. Claude 2.1.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 529.3777743929204,
+          "x1": 291.6247999999999,
+          "y1": 548.8886526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b3",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Akari Asai, Sewon Min, Zexuan Zhong, and Danqi Chen. 2023. Retrieval-based language models and applications. In Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 6: Tutorial Abstracts), pages 41-46.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 464.9557743929203,
+          "x1": 290.7897019400001,
+          "y1": 517.3436526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b4",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Sebastian Borgeaud, Arthur Mensch, Jordan Hoffmann, Trevor Cai, Eliza Rutherford, Katie Millican, George Bm Van Den Driessche, Jean-Baptiste Lespiau, Bogdan Damoc, Aidan Clark, Diego De Las Casas, Aurelia Guy, Jacob Menick, Roman Ring, Tom Hennigan, Saffron Huang, Loren Maggiore, Chris Jones, Albin Cassirer, Andy Brock, Michela Paganini, Geoffrey Irving, Oriol Vinyals, Simon Osindero, Karen Simonyan, Jack Rae, Erich Elsen, and Laurent Sifre. 2022. Improving language models by retrieving from trillions of tokens. In Proceedings of the 39th International Conference on Machine Learning, volume 162 of Proceedings of Machine Learning Research, pages 2206-2240. PMLR.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 290.94577439292027,
+          "x1": 290.8781222919999,
+          "y1": 452.92165259999996,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b5",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Harrison Chase. 2022. LangChain.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 270.35977439292026,
+          "x1": 210.31251220000004,
+          "y1": 278.9116525999999,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b6",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "list",
+      "text": "Jiawei Chen, Hongyu Lin, Xianpei Han, and Le Sun. 2023. Benchmarking large language models in retrieval-augmented generation.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 227.85577439292035,
+          "x1": 290.88025765199995,
+          "y1": 258.3256526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b7",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Shahul Es, Jithin James, Luis Espinosa-Anke, and Steven Schockaert. 2023. Ragas: Automated evaluation of retrieval augmented generation.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 185.35177439292033,
+          "x1": 290.7840117863998,
+          "y1": 215.8216526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b8",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "list",
+      "text": "Tianyu Gao, Howard Yen, Jiatong Yu, and Danqi Chen. 2023. Enabling large language models to generate text with citations.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 142.8487743929203,
+          "x1": 290.87704969479984,
+          "y1": 173.31765259999997,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b9",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "list",
+      "text": "Google. 2023. PaLM 2 (May version). https://generativelanguage.googleapis. com/v1beta2/models/. Chat-bison-002.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 100.34477439292039,
+          "x1": 290.8802576519999,
+          "y1": 130.81465259999993,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b10",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "list",
+      "text": "Significant Gravitas. 2023. Autogpt. https://github. com/Significant-Gravitas/AutoGPT.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 70.866,
+          "y0": 68.79977439292031,
+          "x1": 292.6204999999999,
+          "y1": 88.31065260000003,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b11",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Michael Günther, Jackmin Ong, Isabelle Mohr, Alaeddine Abdessalem, Tanguy Abel, Mohammad Kalim Akram, Susana Guzman, Georgios Mastrapas, Saba Sturua, Bo Wang, Maximilian Werk, Nan Wang, and Han Xiao. 2023. Jina embeddings 2: 8192token general-purpose text embeddings for long documents.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 306.142,
+          "y0": 692.2447743929204,
+          "x1": 526.0639641255998,
+          "y1": 766.5506526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b12",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Xanh Ho, Anh-Khoa Duong Nguyen, Saku Sugawara, and Akiko Aizawa. 2020. Constructing a multihop QA dataset for comprehensive evaluation of reasoning steps. In Proceedings of the 28th International Conference on Computational Linguistics, pages 6609-6625, Barcelona, Spain (Online). International Committee on Computational Linguistics.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 306.142,
+          "y0": 603.4907743929203,
+          "x1": 526.0629607160002,
+          "y1": 677.7966526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b13",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Albert Q. Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand, Gianna Lengyel, Guillaume Bour, Guillaume Lample, Lélio Renard Lavaud, Lucile Saulnier, MarieAnne Lachaux, Pierre Stock, Sandeep Subramanian, Sophia Yang, Szymon Antoniak, Teven Le Scao, Théophile Gervet, Thibaut Lavril, Thomas Wang, Timothée Lacroix, and William El Sayed. 2024. Mixtral of experts.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 306.142,
+          "y0": 470.9007743929203,
+          "x1": 526.0599719359994,
+          "y1": 589.0416526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b14",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Yichen Jiang, Shikha Bordia, Zheng Zhong, Charles Dognin, Maneesh Singh, and Mohit Bansal. 2020. HoVer: A dataset for many-hop fact extraction and claim verification. In Findings of the Conference on Empirical Methods in Natural Language Processing (EMNLP).",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 306.142,
+          "y0": 393.10577439292035,
+          "x1": 526.1514286039994,
+          "y1": 456.45265259999996,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b15",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Ehsan Kamalloo, Xinyu Zhang, Odunayo Ogundepo, Nandan Thakur, David Alfonso-Hermelo, Mehdi Rezagholizadeh, and Jimmy Lin. 2023. Evaluating embedding apis for information retrieval. arXiv preprint arXiv:2305.06300.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 306.142,
+          "y0": 326.26977439292034,
+          "x1": 526.0599719359994,
+          "y1": 378.6566526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b16",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Daniel Khashabi, Snigdha Chaturvedi, Michael Roth, Shyam Upadhyay, and Dan Roth. 2018. Looking Beyond the Surface: A Challenge Set for Reading Comprehension over Multiple Sentences. In Proc. of the Annual Conference of the North American Chapter of the Association for Computational Linguistics (NAACL).",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 306.142,
+          "y0": 237.51477439292034,
+          "x1": 526.0610678219999,
+          "y1": 311.8206526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b17",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Jerry Liu. 2022. LlamaIndex.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 306.14199999999994,
+          "y0": 214.51477439292034,
+          "x1": 423.8501189999998,
+          "y1": 223.0666526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b18",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "list",
+      "text": "Yi Liu, Lianzhe Huang, Shicheng Li, Sishuo Chen, Hao Zhou, Fandong Meng, Jie Zhou, and Xu Sun. 2023. Recall: A benchmark for llms robustness against external counterfactual knowledge.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 306.142,
+          "y0": 158.6367743929203,
+          "x1": 526.1514286039993,
+          "y1": 200.06565260000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b19",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "OpenAI. 2023. GPT4 (Nov 7 version). https://chat. openai.com/chat. gpt-4-1106-preview.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 306.142,
+          "y0": 124.67777439292036,
+          "x1": 527.8958999999999,
+          "y1": 144.18865259999995,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p9-b20",
+      "page": 9,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "list",
+      "text": "Jon Saad-Falcon, Omar Khattab, Christopher Potts, and Matei Zaharia. 2023. Ares: An automated evaluation framework for retrieval-augmented generation systems.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 9,
+          "x0": 306.142,
+          "y0": 68.79977439292031,
+          "x1": 526.0599719359993,
+          "y1": 110.22865260000003,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b1",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Hongjin Su, Weijia Shi, Jungo Kasai, Yizhong Wang, Yushi Hu, Mari Ostendorf, Wen tau Yih, Noah A. Smith, Luke Zettlemoyer, and Tao Yu. 2023. One embedder, any task: Instruction-finetuned text embeddings.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 70.866,
+          "y0": 714.1627743929204,
+          "x1": 290.87665416799996,
+          "y1": 766.5506526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b2",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "James Thorne, Andreas Vlachos, Christos Christodoulopoulos, and Arpit Mittal. 2018. Fever: a large-scale dataset for fact extraction and verification.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 70.866,
+          "y0": 662.2597743929203,
+          "x1": 290.87542860399986,
+          "y1": 703.6886526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b3",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, Dan Bikel, Lukas Blecher, Cristian Canton Ferrer, Moya Chen, Guillem Cucurull, David Esiobu, Jude Fernandes, Jeremy Fu, Wenyin Fu, Brian Fuller, Cynthia Gao, Vedanuj Goswami, Naman Goyal, Anthony Hartshorn, Saghar Hosseini, Rui Hou, Hakan Inan, Marcin Kardas, Viktor Kerkez, Madian Khabsa, Isabel Kloumann, Artem Korenev, Punit Singh Koura, Marie-Anne Lachaux, Thibaut Lavril, Jenya Lee, Diana Liskovich, Yinghai Lu, Yuning Mao, Xavier Martinet, Todor Mihaylov, Pushkar Mishra, Igor Molybog, Yixin Nie, Andrew Poulton, Jeremy Reizenstein, Rashi Rungta, Kalyan Saladi, Alan Schelten, Ruan Silva, Eric Michael Smith, Ranjan Subramanian, Xiaoqing Ellen Tan, Binh Tang, Ross Taylor, Adina Williams, Jian Xiang Kuan, Puxin Xu, Zheng Yan, Iliyan Zarov, Yuchen Zhang, Angela Fan, Melanie Kambadur, Sharan Narang, Aurelien Rodriguez, Robert Stojnic, Sergey Edunov, and Thomas Scialom. 2023. Llama 2: Open foundation and finetuned chat models.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 70.866,
+          "y0": 402.1367743929203,
+          "x1": 290.7921412680001,
+          "y1": 651.7846526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b4",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "David Wadden, Shanchuan Lin, Kyle Lo, Lucy Lu Wang, Madeleine van Zuylen, Arman Cohan, and Hannaneh Hajishirzi. 2020. Fact or fiction: Verifying scientific claims. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP), pages 7534-7550, Online. Association for Computational Linguistics.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 70.866,
+          "y0": 317.35677439292033,
+          "x1": 290.78754720319984,
+          "y1": 391.6626526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b5",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Liang Wang, Nan Yang, Xiaolong Huang, Binxing Jiao, Linjun Yang, Daxin Jiang, Rangan Majumder, and Furu Wei. 2022. Text embeddings by weaklysupervised contrastive pre-training. arXiv preprint arXiv:2212.03533.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 70.866,
+          "y0": 254.49477439292036,
+          "x1": 290.783971936,
+          "y1": 306.8826525999999,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b6",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Shitao Xiao, Zheng Liu, Peitian Zhang, and Niklas Muennighoff. 2023. C-pack: Packaged resources to advance general chinese embedding.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 70.866,
+          "y0": 213.5507743929203,
+          "x1": 289.137751912,
+          "y1": 244.02065260000006,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b7",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William W. Cohen, Ruslan Salakhutdinov, and Christopher D. Manning. 2018. HotpotQA: A dataset for diverse, explainable multi-hop question answering. In Conference on Empirical Methods in Natural Language Processing (EMNLP).",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 70.866,
+          "y0": 139.72977439292038,
+          "x1": 290.78880098399986,
+          "y1": 203.0756526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b8",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Peitian Zhang, Shitao Xiao, Zheng Liu, Zhicheng Dou, and Jian-Yun Nie. 2023. Retrieve anything to augment large language models.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 70.86599999999999,
+          "y0": 98.78577439292042,
+          "x1": 290.78397193599983,
+          "y1": 129.2546526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b9",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "References"
+      ],
+      "kind": "paragraph",
+      "text": "Ming Zhong, Yang Liu, Da Yin, Yuning Mao, Yizhu Jiao, Pengfei Liu, Chenguang Zhu, Heng Ji, and Jiawei Han. 2022. Towards a unified multidimensional evaluator for text generation.",
+      "in_references": true,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 70.866,
+          "y0": 68.79977439292031,
+          "x1": 289.1324191079999,
+          "y1": 88.31065260000003,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        },
+        {
+          "page": 10,
+          "x0": 316.862,
+          "y0": 747.0397743929203,
+          "x1": 526.0640471239996,
+          "y1": 766.5506526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b10",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "A Appendix A: GPT-4 Prompts Used for Data Generation"
+      ],
+      "kind": "paragraph",
+      "text": "A Appendix A: GPT-4 Prompts Used for Data Generation",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 306.142,
+          "y0": 708.7493632,
+          "x1": 521.0725856,
+          "y1": 733.444088,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b11",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "A Appendix A: GPT-4 Prompts Used for Data Generation"
+      ],
+      "kind": "paragraph",
+      "text": "We present the prompts used for guiding GPT-4 for data generation. Table 7 shows the prompt used for claim generation, along with the corresponding topics and entities within these claims. Table 8, Table 9, and Table 10 respectively show the prompts used for generating multi-hop queries of the inference, comparison, and temporal types.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 305.629,
+          "y0": 606.7774719681415,
+          "x1": 526.2252379480004,
+          "y1": 697.4368241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b12",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "B Appendix B: Dataset Examples",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 306.142,
+          "y0": 582.7753632,
+          "x1": 484.84832959999994,
+          "y1": 593.523088,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p10-b13",
+      "page": 10,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "In this appendix, we present an example of each type of multi-hop query included in the MultiHopRAG dataset. These examples are illustrated in the respective tables: Table 12 for Inference Queries, Table 13 for Comparison Queries, Table 14 for Temporal Queries, and Table 15 for Null Queries. Each query is paired with a ground-truth answer for the evaluation of generation accuracy, while multiple pieces of supporting evidence are included for assessing retrieval performance. Additionally, metadata such as the title, source, and publication time of the news articles are provided as references.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 10,
+          "x0": 305.804,
+          "y0": 413.0574719681416,
+          "x1": 526.3214562100003,
+          "y1": 571.4628241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b1",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "A \"claim\" is a statement or assertion made within a text expressing a belief, opinion, or fact. Given evidence from the original context, please extract one claim and its associated topics.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 715.1574719681415,
+          "x1": 518.4301861700003,
+          "y1": 738.0708241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b2",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "Note: The claim should not contain ambiguous references, such as 'he',' she,' and' it', and should use complete names. If there are multiple topics, give the most dominant one. The target of the claim (one entity)is the specific individual, group, or organization that the statement or assertion within a text is directed towards or about which it is making a case. The topic of the claim should be a simple phrase representing the claim's central argument concept. If there is no claim, please leave it blank. Please generate a claim based on the given evidence. Don't generate the evidence yourself.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 620.3124719681416,
+          "x1": 518.4334589000006,
+          "y1": 697.4228241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b3",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "Please give the response following this format:",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 593.2144719681417,
+          "x1": 280.9641701000001,
+          "y1": 602.5788241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b4",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "Evidence: [original context]",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 579.6654719681417,
+          "x1": 199.7350115,
+          "y1": 589.0298241000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b5",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "Claims: [extract claim]",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 566.1154719681417,
+          "x1": 177.9277206,
+          "y1": 575.4798241000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b6",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "Claim Target: [target]",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 552.5664719681417,
+          "x1": 171.971352,
+          "y1": 561.9308241000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b7",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "Claim Topic: [topic]",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 539.0174719681418,
+          "x1": 166.3204382,
+          "y1": 548.3818241000002,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b8",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "Here are examples: <examples> Now, it's your turn. <News> <evidence>",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 457.8795437000003,
+          "x1": 161.61861610000003,
+          "y1": 521.2838241000003,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b9",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "figure_caption",
+      "text": "Table 7: Claim Generation Prompting",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 222.037,
+          "y0": 432.77177439292035,
+          "x1": 372.93053959999975,
+          "y1": 441.3236526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b10",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "A multi-hop question is a query requiring multiple inferential leaps or accessing several pieces of information from different locations or sources to arrive at an answer. The following are news articles' metadata and claims come from the articles. All the claims from the article are related to a similar target. Your task is to generate one multi-hop inference question based on the claims. Here are some instructions:",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 300.1214719681417,
+          "x1": 520.2429949533994,
+          "y1": 363.6828241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b11",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "1. Find the Connection: The connection between claims is <target>, which is how these key pieces of information are related or how they can be combined to form a more complex idea.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 273.0234719681416,
+          "x1": 518.4358533671999,
+          "y1": 296.1222788,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b12",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "list",
+      "text": "2. Formulate the Question: Create a question that cannot be answered by relying on just one of the sentences but instead requires understanding and linking the information from all of the sources. The answer is <target>.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 232.3754719681416,
+          "x1": 518.4312334435998,
+          "y1": 268.8388241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b13",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "list",
+      "text": "3. Ensure Coherence: Make sure the question flows logically from the combined information and is clear and unambiguous.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 205.27747196814164,
+          "x1": 518.4305570793999,
+          "y1": 228.1908241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b14",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "list",
+      "text": "4. Use the keywords: <key set>",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.844,
+          "y0": 191.72847196814155,
+          "x1": 216.2721273,
+          "y1": 201.27827879999995,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b15",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "<examples> Context: <Context>",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 76.84400000000001,
+          "y0": 124.13954369999999,
+          "x1": 131.9458641,
+          "y1": 160.63027879999993,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p11-b16",
+      "page": 11,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples"
+      ],
+      "kind": "paragraph",
+      "text": "Table 8: Inference Query Generation Prompting",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 11,
+          "x0": 201.718,
+          "y0": 99.0307743929203,
+          "x1": 393.2489849999997,
+          "y1": 107.58265259999996,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b1",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "<Context>",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 76.844,
+          "y0": 718.9985437,
+          "x1": 125.29131309999998,
+          "y1": 728.3912788,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b2",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "The above are news articles' metadata and claims come from the articles. All the claims from the articles are related to a similar target. Your task is to generate one comparison question based on all the claims from different sources. This question needs to compare some factual elements of the claims that are explicitly stated to find where they agree or differ. The correct answer to this question is expressed as a comparative adjective, a statement of alignment, a simple yes or no. To generate a comparative question from claims, you need to use the following keywords: <key set>",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 76.844,
+          "y0": 623.9974719681416,
+          "x1": 518.4323679900008,
+          "y1": 701.1078241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b3",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "The Good Comparison Questions: <examples> Your Comparison Question:",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 76.844,
+          "y0": 569.8004719681417,
+          "x1": 226.23321540000006,
+          "y1": 606.2638241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b4",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "Table 9: Comparison Query Generation Prompting",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 196.169,
+          "y0": 544.8497743929204,
+          "x1": 398.7983213999997,
+          "y1": 553.4016526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b5",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "<Context>",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 76.844,
+          "y0": 446.82554369999997,
+          "x1": 125.29131309999998,
+          "y1": 456.2182788,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b6",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "Please create a time-sensitive comparison question using metadata and excerpts from multiple news articles. That is to compare the consistency or sequence of reports on similar topics at multiple different time points. If it is to compare the consistency, please clearly mention the news source and time in the question using <time frame>. If it is to compare sequences of reports, just clearly mention the news source and do not mention the timeline. Utilize the following keywords provided in the <key set> to construct the question. The correct answer should based on the factual excerpts and is only one word.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 76.844,
+          "y0": 351.82347196814163,
+          "x1": 518.4323679900004,
+          "y1": 428.9338241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b7",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "<examples>",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 76.844,
+          "y0": 324.8825436999999,
+          "x1": 131.9458641,
+          "y1": 334.2752788,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b8",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "Your time-sensitive comparison question:",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 76.844,
+          "y0": 311.17647196814164,
+          "x1": 257.9241509000001,
+          "y1": 320.5408241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b9",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "Table 10: Temporal Query Generation Prompting",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 199.013,
+          "y0": 286.22477439292027,
+          "x1": 395.9536767999997,
+          "y1": 294.7766525999999,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b10",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "A multi-hop question is a query requiring multiple inferential leaps or accessing several pieces of information from different locations or sources to arrive at an answer. Considering you have read at least two news articles on <entity>, construct a multi-hop question that incorporates all the news sources. The source of the news should be stated in the question. Also, ensure that the answer to the question is a single word/entity. Do not answer this question directly. Just give me the question:",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 76.844,
+          "y0": 133.8464719681416,
+          "x1": 518.4309921720002,
+          "y1": 197.40782409999997,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p12-b11",
+      "page": 12,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "Table 11: Null Query Generation Prompting",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 12,
+          "x0": 209.175,
+          "y0": 108.89577439292032,
+          "x1": 385.79197279999966,
+          "y1": 117.44765259999997,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b1",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "Query: Which platform is at the center of discussions in articles from Music Business Worldwide, Polygon, and FOX News - Health, concerning the policing of AI-driven voice replication, the debate over \"reaction\" content, and being the most used app overnight by young people?",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 701.8074719681416,
+          "x1": 519.7949375180001,
+          "y1": 738.695279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b2",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "<Context>"
+      ],
+      "kind": "paragraph",
+      "text": "Answer: YouTube",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 688.2399981000001,
+          "x1": 159.11976020000003,
+          "y1": 698.0472790000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b3",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Evidence List:",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 674.2929981,
+          "x1": 143.81496489999998,
+          "y1": 684.100279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b4",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Title: Sony Music's artists aren't involved in YouTube's new voice-cloning AI experiment.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 660.7614719681416,
+          "x1": 472.34251140000026,
+          "y1": 670.1258241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b5",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Source: Music Business Worldwide",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 647.2114719681416,
+          "x1": 233.28049400000006,
+          "y1": 656.5758241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b6",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Published Time: 2023-11-23T18:48:48+00:00",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 633.6624719681416,
+          "x1": 279.0332594000001,
+          "y1": 643.0268241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b7",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Fact: During this period of discussion, YouTube has made a number of positive announcements regarding the biggest issue for any rightsholder regarding AI-driven voice replication of artists: their ability to police it.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 593.0154719681416,
+          "x1": 518.6183681450001,
+          "y1": 629.4778241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b8",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Title: YouTube demonetizes popular content creator SSSniperwolf after doxxing accusations",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 565.9164719681415,
+          "x1": 481.61524640000044,
+          "y1": 575.2808241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b9",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Source: Polygon",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 552.3674719681416,
+          "x1": 149.92406090000003,
+          "y1": 561.7318241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b10",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Published Time: 2023-10-25T18:18:06+00:00",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 538.8184719681416,
+          "x1": 279.0332594000001,
+          "y1": 548.1828241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b11",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Fact: The debate over \"reaction\" content on YouTube has been brewing for years, but a recent incident",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 525.2694719681416,
+          "x1": 518.4372552667999,
+          "y1": 534.6338241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b12",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "between two creators has refueled the urgency of the conversation.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 511.72047196814157,
+          "x1": 367.2006056000001,
+          "y1": 521.0848241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b13",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Title: Cell phone shocker as 97% of kids use their device during school hours and beyond, says study Source: FOX News - Health",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 471.0724719681416,
+          "x1": 518.8152774000005,
+          "y1": 493.98582409999995,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b14",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Published Time: 2023-10-01T09:05:26+00:00",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 457.5234719681416,
+          "x1": 279.0332594000001,
+          "y1": 466.8878241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b15",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Fact: Overnight phone use was primarily spent engaging with the same media, although YouTube appeared to be the longest-running app because videos were often left playing during the night.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 430.42447196814163,
+          "x1": 518.4301861700003,
+          "y1": 453.3388241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b16",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "figure_caption",
+      "text": "Table 12: The example of inference questions",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 206.356,
+          "y0": 405.47377439292035,
+          "x1": 388.6118043999998,
+          "y1": 414.0256526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b17",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Query: Did the Cnbc | World Business News Leader report on Nike's net income and the article from The Age on the 10-year Treasury yield both report a decrease in their respective financial metrics?",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.506,
+          "y0": 313.8704719681416,
+          "x1": 518.4271739384998,
+          "y1": 337.20927900000004,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b18",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Answer: Yes",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 300.30399810000006,
+          "x1": 135.47974050000002,
+          "y1": 310.1112790000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b19",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Evidence List:",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 286.35599809999997,
+          "x1": 143.81496489999998,
+          "y1": 296.163279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b20",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Title: Nike misses revenue expectations for the first time in two years, beats on earnings and gross margin",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 259.2754719681417,
+          "x1": 518.4301861700002,
+          "y1": 282.18882410000003,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b21",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Source: Cnbc | World Business News Leader",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 245.72547196814162,
+          "x1": 273.0441635,
+          "y1": 255.0898241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b22",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Published Time: 2023-09-28T20:31:00+00:00",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 232.17647196814153,
+          "x1": 279.0332594000001,
+          "y1": 241.5408241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b23",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Fact: The company's reported net income for the three-month period that ended August 31 was $1.45 billion, or 94 cents per share, compared with $1.47 billion, or 93 cents per share, a year earlier.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 205.07847196814157,
+          "x1": 518.4321498079994,
+          "y1": 227.99182409999992,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b24",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Title: ASX set to open higher as Wall Street rebounds; $A rises",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 177.98047196814161,
+          "x1": 353.48786690000014,
+          "y1": 187.34482409999998,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b25",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Source: The Age",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 164.43047196814155,
+          "x1": 151.4186076,
+          "y1": 173.79482410000003,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b26",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Published Time: 2023-10-04T21:01:01+00:00",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 150.88147196814157,
+          "x1": 279.0332594000001,
+          "y1": 160.24582409999994,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b27",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Fact: The yield on the 10-year Treasury, which is the centrepiece of the bond market, pulled back from its highest level since 2007, down to 4.73 per cent from 4.80 per cent late on Tuesday.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 76.844,
+          "y0": 123.78347196814161,
+          "x1": 518.432989808701,
+          "y1": 146.69682409999996,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p13-b28",
+      "page": 13,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "figure_caption",
+      "text": "Table 13: The example of comparison questions",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 13,
+          "x0": 201.644,
+          "y0": 98.83177439292035,
+          "x1": 393.32442399999974,
+          "y1": 107.3836526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b1",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Query: Was the performance of the Chicago Bears' defense reported as improved by Yardbarker after Sporting News highlighted a sack by the Bears' defense on Joshua Dobbs during the NFL 'Monday Night Football' game?",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 633.9614719681416,
+          "x1": 518.8087537581997,
+          "y1": 670.849279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b2",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Answer: Yes",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 620.3949981000001,
+          "x1": 135.47974050000002,
+          "y1": 630.2022790000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b3",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Evidence List:",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 606.4469981,
+          "x1": 143.81496489999998,
+          "y1": 616.254279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b4",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Title: Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game Source: Sporting News",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 579.3664719681416,
+          "x1": 499.4734431000003,
+          "y1": 602.2798241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b5",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Published Time: 2023-11-27T23:32:04+00:00",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 565.8174719681416,
+          "x1": 279.0332594000001,
+          "y1": 575.1818241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b6",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Fact: The Bears answer right back and sack Dobbs, with Sweat and Brisker in there to take him down.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 552.2674719681415,
+          "x1": 518.4310698071,
+          "y1": 561.6318241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b7",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Title: Hottest seat on each NFC team: Buns burning for these four head coaches",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 525.1694719681416,
+          "x1": 426.2842912000001,
+          "y1": 534.5338241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b8",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Source: Yardbarker",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 511.62047196814166,
+          "x1": 162.0222528,
+          "y1": 520.9848241000001,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b9",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Published Time: 2023-11-30T22:29:33+00:00",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 498.0714719681417,
+          "x1": 279.0332594000001,
+          "y1": 507.43582410000005,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b10",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Fact: In his second season as HC, the defense has improved, but positive results are hard to come by behind a lackluster offense ranked 19th in yards (323.2) and 21st in points per game (20.2).",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 470.97247196814163,
+          "x1": 518.8144264901998,
+          "y1": 493.8868241,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b11",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "figure_caption",
+      "text": "Table 14: The example of time-sensitive questions",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 197.136,
+          "y0": 446.02177439292035,
+          "x1": 397.8325769999997,
+          "y1": 454.5736526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b12",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Query: What is the first letter of the CEO's last name in the news article from Bloomberg on TomTom, and what is the first letter of the city where the company's headquarters is located in the news article from Reuters?",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 205.17747196814162,
+          "x1": 519.7927209160005,
+          "y1": 242.066279,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b13",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "paragraph",
+      "text": "Answer: Insufficient information.",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 76.844,
+          "y0": 191.61099809999996,
+          "x1": 225.99254320000003,
+          "y1": 201.41827899999998,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    },
+    {
+      "block_id": "p14-b14",
+      "page": 14,
+      "section_path": [
+        "6 Conclusion",
+        "B Appendix B: Dataset Examples",
+        "Evidence List:"
+      ],
+      "kind": "figure_caption",
+      "text": "Table 15: The example of negative rejection questions",
+      "in_references": false,
+      "boxes": [
+        {
+          "page": 14,
+          "x0": 189.634,
+          "y0": 166.67777439292036,
+          "x1": 405.33425259999973,
+          "y1": 175.2296526,
+          "page_width": 595.276,
+          "page_height": 841.89,
+          "coord_origin": "bottom_left"
+        }
+      ]
+    }
+  ],
+  "parser": "docling==2.150.0",
+  "warnings": [
+    "Block #/texts/9 spans pages; anchored to page 1.",
+    "Block #/texts/14 spans pages; anchored to page 2.",
+    "Block #/texts/38 spans pages; anchored to page 4.",
+    "Block #/texts/51 spans pages; anchored to page 5.",
+    "Block #/texts/61 spans pages; anchored to page 6.",
+    "Block #/texts/67 spans pages; anchored to page 7.",
+    "Block #/texts/75 spans pages; anchored to page 8."
+  ]
+}

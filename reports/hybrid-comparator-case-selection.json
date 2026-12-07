@@ -1,0 +1,1061 @@
+{
+  "frozen_at": "2026-12-05T02:37:25.877493+03:00",
+  "selection_before_comparator_calls": true,
+  "reference_sha256": "196b840834a91f50f4dd19ad7386d319f097f41b16ed8eeb94f18073813c6d91",
+  "retrieval_report_sha256": "1b5e26209bc1e7a3e4d865f3deda4f0fb6f1fafb80e846251a9e14eb360ee21d",
+  "retrieval_section": "## İki hata düzeltildikten sonraki sabit referans koşusu",
+  "selection_rule": "Largest positive and largest negative hybrid-minus-dense Recall@5; ties by case ID",
+  "selection_board": [
+    {
+      "case_id": "H01",
+      "query": "Aynı aday havuzu ve aynı K değeri kullanıldığında,\nyeniden sıralama eklemek yalnızca embedding benzerliğiyle\nsıralamaya göre ilgili kanıtların getirilme başarısını artırır.",
+      "gold": [
+        "PC92",
+        "PC93"
+      ],
+      "rankings": {
+        "Dense": [
+          "PC78",
+          "PC74",
+          "PC93",
+          "PC92",
+          "PC05"
+        ],
+        "Hybrid": [
+          "PC74",
+          "PC92",
+          "PC78",
+          "PC93",
+          "PC05"
+        ]
+      },
+      "recall_at_5": {
+        "Dense": 1.0,
+        "Hybrid": 1.0
+      },
+      "delta": 0.0
+    },
+    {
+      "case_id": "C01",
+      "query": "Bu proje, çok adımlı sorularda önce embedding\nbenzerliğiyle 20 aday getiren, ardından yeniden sıralamayla\ntop-K kanıt seçen iki aşamalı bir retrieval yaklaşımı sunar.",
+      "gold": [
+        "PC78"
+      ],
+      "rankings": {
+        "Dense": [
+          "PC78",
+          "PC74",
+          "PC24",
+          "PC05",
+          "PC93"
+        ],
+        "Hybrid": [
+          "PC78",
+          "PC74",
+          "PC32",
+          "PC93",
+          "PC69"
+        ]
+      },
+      "recall_at_5": {
+        "Dense": 1.0,
+        "Hybrid": 1.0
+      },
+      "delta": 0.0
+    },
+    {
+      "case_id": "D01",
+      "query": "bge-large-en-v1.5 deneyde test edildi mi; Hits@10 skoru reranker öncesi ve sonrası kaçtır?",
+      "gold": [
+        "PC75"
+      ],
+      "rankings": {
+        "Dense": [
+          "PC92",
+          "PC77",
+          "PC79",
+          "PC81",
+          "PC93"
+        ],
+        "Hybrid": [
+          "PC92",
+          "PC77",
+          "PC84",
+          "PC75",
+          "PC79"
+        ]
+      },
+      "recall_at_5": {
+        "Dense": 0.0,
+        "Hybrid": 1.0
+      },
+      "delta": 1.0
+    },
+    {
+      "case_id": "D02",
+      "query": "Bilgi depomuz sorunun cevabını içermiyorsa, sistemin tahmin uydurmak yerine bilgi eksikliğini belirtmesi beklenir; bu sınama neyi ölçer?",
+      "gold": [
+        "PC15",
+        "PC37",
+        "PC38",
+        "PC61"
+      ],
+      "rankings": {
+        "Dense": [
+          "PC15",
+          "PC38",
+          "PC97",
+          "PC61",
+          "PC76"
+        ],
+        "Hybrid": [
+          "PC38",
+          "PC15",
+          "PC107",
+          "PC61",
+          "PC105"
+        ]
+      },
+      "recall_at_5": {
+        "Dense": 0.75,
+        "Hybrid": 0.75
+      },
+      "delta": 0.0
+    },
+    {
+      "case_id": "D03",
+      "query": "Haberlerin dil modellerinin eğitiminde görülmüş olma ihtimalini azaltmak için hangi tarih aralığı seçildi ve bu seçimin gerekçesi nedir?",
+      "gold": [
+        "PC43",
+        "PC44"
+      ],
+      "rankings": {
+        "Dense": [
+          "PC44",
+          "PC46",
+          "PC43",
+          "PC47",
+          "PC106"
+        ],
+        "Hybrid": [
+          "PC46",
+          "PC82",
+          "PC101",
+          "PC81",
+          "PC61"
+        ]
+      },
+      "recall_at_5": {
+        "Dense": 1.0,
+        "Hybrid": 0.0
+      },
+      "delta": -1.0
+    },
+    {
+      "case_id": "D04",
+      "query": "İlk üretim deneyinde en iyi 6 parça getirilir ve getirilen metnin toplam uzunluğu 2.048 tokenı aşmaz.",
+      "gold": [
+        "PC83"
+      ],
+      "rankings": {
+        "Dense": [
+          "PC83",
+          "PC94",
+          "PC81",
+          "PC78",
+          "PC24"
+        ],
+        "Hybrid": [
+          "PC83",
+          "PC81",
+          "PC113",
+          "PC78",
+          "PC31"
+        ]
+      },
+      "recall_at_5": {
+        "Dense": 1.0,
+        "Hybrid": 1.0
+      },
+      "delta": 0.0
+    },
+    {
+      "case_id": "D05",
+      "query": "Alınan metinle beslenen GPT-4'ün başarısı, doğru kanıtın verildiği koşulla aynıdır.",
+      "gold": [
+        "PC89",
+        "PC91",
+        "PC94"
+      ],
+      "rankings": {
+        "Dense": [
+          "PC94",
+          "PC63",
+          "PC19",
+          "PC97",
+          "PC91"
+        ],
+        "Hybrid": [
+          "PC94",
+          "PC97",
+          "PC21",
+          "PC82",
+          "PC54"
+        ]
+      },
+      "recall_at_5": {
+        "Dense": 0.6666666666666666,
+        "Hybrid": 0.3333333333333333
+      },
+      "delta": -0.3333333333333333
+    },
+    {
+      "case_id": "D06",
+      "query": "What proportion of MultiHop-RAG questions require exactly two supporting pieces of evidence, and what is their count?",
+      "gold": [
+        "PC68",
+        "PC69"
+      ],
+      "rankings": {
+        "Dense": [
+          "PC69",
+          "PC109",
+          "PC66",
+          "PC108",
+          "PC64"
+        ],
+        "Hybrid": [
+          "PC109",
+          "PC108",
+          "PC66",
+          "PC111",
+          "PC68"
+        ]
+      },
+      "recall_at_5": {
+        "Dense": 0.5,
+        "Hybrid": 0.5
+      },
+      "delta": 0.0
+    }
+  ],
+  "model": "qwen3.8-flash-next",
+  "settings": {
+    "thinking": false,
+    "temperature": 0
+  },
+  "timeout_seconds": 600,
+  "candidate_limit": 5,
+  "new_embedding_calls": 0,
+  "context_rule": "Each candidate receives its evidence blocks in source order, in full, with complete table headers; existing build_source_context helper is used unchanged.",
+  "question_to_hypothesis_adapter": "D01/D03 are questions. compare_unit accepts hypothesis/contribution_claim only. The following declarative test hypotheses were fixed before calls, using the original question's factual scope and frozen source facts. Retrieval queries and relevance labels remain unchanged. Both arms get the identical hypothesis text.",
+  "production_sha256": {
+    "src\\rcc\\__init__.py": "a8e8558b94e872dd0f4472f36ea60efabbb99b2398deafc47361ad67d62143f6",
+    "src\\rcc\\bm25.py": "f96484aca6c3ac7c357abf0be3658f9b7a7823bc911f73daeb3fc66514f29099",
+    "src\\rcc\\claim_extractor.py": "0c355776bd2a976397d541f5b448af2efdb3f4db25b64589c01a596864346a44",
+    "src\\rcc\\compator.py": "7cca8060059ea366ddbddb261e294ce53b0d072afd2798f3bf8ca0d1cf93030b",
+    "src\\rcc\\contracts\\__init__.py": "3bf00e4e60b4df3de67c9564b4863109f079dea208feadba9414757354de3112",
+    "src\\rcc\\contracts\\claims.py": "e72c1da46d6975cfad929567b170c04db64d427b7570dcb3b0c6f2404b6db63a",
+    "src\\rcc\\contracts\\common.py": "8fee4382ab2187755cd9029e83f97d8c650095491d38bb65862ba643073f960a",
+    "src\\rcc\\contracts\\comparison.py": "25a6e4a085b63c72cb32b0ab02bb9eec5e407b7b018a385de9026d16913d257e",
+    "src\\rcc\\contracts\\evidence.py": "907fdd3164b459fd4ad1b2e1536087ddd9982cf82a9705a2525920aad0280995",
+    "src\\rcc\\contracts\\llm.py": "f4308efc508fb8b6cf00353989b01916f24f54a3efa5933c3808002d88ddfd10",
+    "src\\rcc\\contracts\\paper.py": "dc1c150b266df594421379020bbdba3ac9ebfb68cbac86add1656cbaa07264b3",
+    "src\\rcc\\contracts\\project.py": "dcde9907a4d77b85a9fbce8a61dad2ca25849a77d435e5fbcd5a133560278b57",
+    "src\\rcc\\evren_adapter.py": "7c70029c5061c1d8c2ef5b664b125883e5d8bf669a9a1246559b87b98fb59fcd",
+    "src\\rcc\\hybrid.py": "aa5ba28116a3776897b2f12c0e7c6df4af5e23be8a982ebbb0cf6f849f0a2c08",
+    "src\\rcc\\llm_cache.py": "e82a7eee44a14434c28d95cbabc3bf757189448988cfc5dcce2fce2be61085b4",
+    "src\\rcc\\llm_client.py": "38b2aa9ef32fbeec549c43afba5fb97581327a848a3f244f14f95ad5b2639abb",
+    "src\\rcc\\pdf_parser.py": "8433cd958921e3fbbb452a76463f6d44e31c18f8a0e89f8f4a831b0d3d6f6fa1",
+    "src\\rcc\\project_builder.py": "88e712e2e064326a045debdeb743f2dddecf3b2e0641810ab2b2aa69df65d539",
+    "src\\rcc\\quote_matching.py": "8cfa61817e83f7a9ac8cbf81018e85d140f00c887e3ca3ab2039eddec36af156",
+    "src\\rcc\\retrieval.py": "7ab243433c56bae334c4cc722b40dfc60aacc8096eb74767cfbbab7275a27429",
+    "src\\rcc\\text_utils.py": "ae040a56e1b275325132b283aa0df1a5117de305929f7ffb509765bfa710d467"
+  },
+  "input_sha256": {
+    "artifacts\\multihop-rerank-example\\project.json": "40cda903ba40769de479c1266b2d276feafc6d7c3d56e86888ce34c1698f50b9",
+    "artifacts\\full-paper-thinking-false\\results.json": "ed31e1a2d545ec36ced17b42cfba69d4c0ea28d9e2b4b77398350477959847f7",
+    "artifacts\\p6-b5-reeval-20261128\\parsed-paper.json": "37d8936709760ebd09f9199e541bcbc2767f889e9741ce4ab9656b30bc828b91"
+  },
+  "cases": [
+    {
+      "case_id": "D01",
+      "query": "bge-large-en-v1.5 deneyde test edildi mi; Hits@10 skoru reranker öncesi ve sonrası kaçtır?",
+      "gold": [
+        "PC75"
+      ],
+      "rankings": {
+        "Dense": [
+          "PC92",
+          "PC77",
+          "PC79",
+          "PC81",
+          "PC93"
+        ],
+        "Hybrid": [
+          "PC92",
+          "PC77",
+          "PC84",
+          "PC75",
+          "PC79"
+        ]
+      },
+      "recall_at_5": {
+        "Dense": 0.0,
+        "Hybrid": 1.0
+      },
+      "delta": 1.0,
+      "selection_reason": "largest_gain",
+      "comparator_unit": {
+        "id": "H101",
+        "type": "hypothesis",
+        "text": "Geri getirme deneyinde bge-large-en-v1.5 modeli test edilmiştir ve bu modelin Hits@10 sonuçları reranker olmadan ve reranker ile ayrı ayrı raporlanmıştır.",
+        "span": null,
+        "origin": "inferred"
+      },
+      "arms": {
+        "Dense": {
+          "candidate_ids": [
+            "PC92",
+            "PC77",
+            "PC79",
+            "PC81",
+            "PC93"
+          ],
+          "candidates": [
+            {
+              "id": "PC92",
+              "type": "finding",
+              "text": "Table 5'e göre, bge-reranker-large ile kullanıldığında voyage-02 embedding modeli 0.7467 Hits@10 ve 0.586 MRR@10 performans göstererek tablodaki en yüksek sonuçları elde etmiştir.",
+              "evidence": [
+                {
+                  "block_id": "p7-b1",
+                  "page": 7,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.2 Generation-related Task"
+                  ],
+                  "quote": "| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 2471,
+                  "quote_end": 2771,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "results"
+            },
+            {
+              "id": "PC77",
+              "type": "method",
+              "text": "Geri getirme performansını incelemek amacıyla bge-reranker-large kullanılan bir Reranker modülü dahil edilmiştir.",
+              "evidence": [
+                {
+                  "block_id": "p6-b5",
+                  "page": 6,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.1 Retrieval-related Task"
+                  ],
+                  "quote": "Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023).",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 951,
+                  "quote_end": 1082,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC79",
+              "type": "finding",
+              "text": "Although Rerank improves retrieval relevance, the highest Hits@10 score is 0.7467 and Hits@4 drops to 0.6625, indicating significant gaps in retrieving relevant evidence for multi-hop queries.",
+              "evidence": [
+                {
+                  "block_id": "p6-b7",
+                  "page": 6,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.1 Retrieval-related Task"
+                  ],
+                  "quote": "While Rerank can effectively improve retrieval relevance, the highest Hits@10 is only 0.7467 when the Reranker technique is used. Moreover, the drop in the highest Hits@4 to 0.6625 is worrisome.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 197,
+                  "quote_end": 391,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "results"
+            },
+            {
+              "id": "PC81",
+              "type": "method",
+              "text": "Birinci deneysel ayarlamada, iyileştirilmiş metinlerin dil modeli beslemesi için Table 5'te gösterildiği gibi en iyi performans gösteren arama modeli olan voyage-02 ile bge-reranker-large birleşimi kullanılmıştır.",
+              "evidence": [
+                {
+                  "block_id": "p6-b9",
+                  "page": 6,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.2 Generation-related Task"
+                  ],
+                  "quote": "In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 179,
+                  "quote_end": 375,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC93",
+              "type": "finding",
+              "text": "jina-embeddings-v2-base-en, hem reranker kullanıldığında hem de kullanılmadığında diğer değerlendirilen embedding modellerine kıyasla (MRR@10 için 0.0621-0.1412 aralığında) en düşük retrieval performansını sergilemiştir.",
+              "evidence": [
+                {
+                  "block_id": "p7-b1",
+                  "page": 7,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.2 Generation-related Task"
+                  ],
+                  "quote": "| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 1869,
+                  "quote_end": 2169,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "results"
+            }
+          ],
+          "source_context": {
+            "PC92": "[p7-b1; page=7; kind=table]\nTable 5: Retrieval performance of different embedding models.\n\n| Embedding                  |   Without Reranker - MRR@10 |   Without Reranker - MAP@10 |   Without Reranker - Hits@10 |   Without Reranker - Hits@4 |   With bge-reranker-large - MRR@10 |   With bge-reranker-large - MAP@10 |   With bge-reranker-large - Hits@10 |   With bge-reranker-large - Hits@4 |\n|----------------------------|-----------------------------|-----------------------------|------------------------------|-----------------------------|------------------------------------|------------------------------------|-------------------------------------|------------------------------------|\n| text-embedding-ada-002     |                      0.4203 |                      0.3431 |                       0.6381 |                       0.504 |                             0.5477 |                             0.4625 |                              0.7059 |                             0.6169 |\n| text-search-ada-query-001  |                      0.4203 |                      0.3431 |                       0.6399 |                      0.5031 |                             0.5483 |                             0.4625 |                              0.7064 |                             0.6174 |\n| llm-embedder               |                      0.2558 |                      0.1725 |                       0.4499 |                      0.3189 |                              0.425 |                             0.3059 |                              0.5478 |                             0.4756 |\n| bge-large-en-v1.5          |                      0.4298 |                      0.3423 |                       0.6718 |                      0.5221 |                              0.563 |                             0.4759 |                              0.7183 |                             0.6364 |\n| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |\n| intfloat/e5-base-v2        |                      0.1843 |                      0.1161 |                       0.3556 |                      0.2334 |                             0.3237 |                             0.2165 |                              0.4176 |                             0.3716 |\n| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |\n| hkunlp/instructor-large    |                      0.3458 |                       0.265 |                       0.5717 |                      0.4229 |                             0.5115 |                             0.4118 |                               0.659 |                             0.5775 |",
+            "PC77": "[p6-b5; page=6; kind=paragraph]\nExperiment Setup: We implement an RAG system using the LlamaIndex framework (Liu, 2022). We partition the documents in the MultiHop-RAG knowledge base into chunks, each consisting of 256 tokens. We then convert the chunks using an embedding model and save the embeddings into a vector database. Similarly, in the retrieval step, we convert a query using the same embedding model and retrieve the top-K most relevant chunks that have the highest cosine similarity with the query embedding. In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023). NULL queries are excluded in this experiment because there is no matching evidence to the query. Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023). After retrieving 20 related chunks using the embedding model, we further select the top-K chunks using the Reranker.",
+            "PC79": "[p6-b7; page=6; kind=paragraph]\nExperiment Result: Table 5 shows the retrieval result of using different embedding models. It shows that there is still a significant gap in retrieving relevant evidence for the multi-hop queries. While Rerank can effectively improve retrieval relevance, the highest Hits@10 is only 0.7467 when the Reranker technique is used. Moreover, the drop in the highest Hits@4 to 0.6625 is worrisome. In practical RAG systems, the underlying LLM often has a context window limit. As a result, the number of retrieved chunks is usually restricted to a small number. The low values of the retrieval metrics highlight the challenges in retrieving relevant pieces of evidence for multi-hop queries when using direct similarity matching between the multihop query and text chunks.",
+            "PC81": "[p6-b9; page=6; kind=paragraph]\nThe underlying LLMs play a crucial role in generating responses in an RAG system. In this experiment, we evaluate the quality of generated responses under two different settings. In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM. In the second setting, we use the ground-truth evidence associated with each query as the retrieved text for the LLM. This setting represents a ceiling performance for testing the LLM's response capabilities, as it utilizes the actual evidences.",
+            "PC93": "[p7-b1; page=7; kind=table]\nTable 5: Retrieval performance of different embedding models.\n\n| Embedding                  |   Without Reranker - MRR@10 |   Without Reranker - MAP@10 |   Without Reranker - Hits@10 |   Without Reranker - Hits@4 |   With bge-reranker-large - MRR@10 |   With bge-reranker-large - MAP@10 |   With bge-reranker-large - Hits@10 |   With bge-reranker-large - Hits@4 |\n|----------------------------|-----------------------------|-----------------------------|------------------------------|-----------------------------|------------------------------------|------------------------------------|-------------------------------------|------------------------------------|\n| text-embedding-ada-002     |                      0.4203 |                      0.3431 |                       0.6381 |                       0.504 |                             0.5477 |                             0.4625 |                              0.7059 |                             0.6169 |\n| text-search-ada-query-001  |                      0.4203 |                      0.3431 |                       0.6399 |                      0.5031 |                             0.5483 |                             0.4625 |                              0.7064 |                             0.6174 |\n| llm-embedder               |                      0.2558 |                      0.1725 |                       0.4499 |                      0.3189 |                              0.425 |                             0.3059 |                              0.5478 |                             0.4756 |\n| bge-large-en-v1.5          |                      0.4298 |                      0.3423 |                       0.6718 |                      0.5221 |                              0.563 |                             0.4759 |                              0.7183 |                             0.6364 |\n| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |\n| intfloat/e5-base-v2        |                      0.1843 |                      0.1161 |                       0.3556 |                      0.2334 |                             0.3237 |                             0.2165 |                              0.4176 |                             0.3716 |\n| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |\n| hkunlp/instructor-large    |                      0.3458 |                       0.265 |                       0.5717 |                      0.4229 |                             0.5115 |                             0.4118 |                               0.659 |                             0.5775 |"
+          },
+          "source_block_ids": [
+            "p6-b5",
+            "p6-b7",
+            "p6-b9",
+            "p7-b1"
+          ],
+          "messages": [
+            {
+              "role": "system",
+              "content": "Proje hipotezini verilen makale claim'leriyle karşılaştır. relation alanında supports, contradicts, mixed veya not_addressed kullan. mixed için hem destekleyen hem çelişen kanıt göster.\n\nYalnızca bir JSON nesnesi döndür. Alanları:\n- unit_id: Verilen proje biriminin ID'si.\n- relation: Bu birim türü için izin verilen etiketlerden biri.\n- rationale: Kararın kısa gerekçesi. Alıntı ekleme.\n- setting_match: same, different veya unclear.\n- supporting_claim_ids: Kararda dayandığın aday claim ID'lerinin listesi.\n\nÖnemli koşullar kaynakta doğrulandığında same, açık bir fark varsa\ndifferent, eşleşme için gereken bilgi eksikse unclear kullan.\nBir koşulun belirsizliği tek başına hipotezi çürütmez.\n\nYokluk etiketlerini verilen aday kümesiyle sınırlı bir ön değerlendirme\nolarak kullan. Gerekçede bu kapsamı açıkça belirt."
+            },
+            {
+              "role": "user",
+              "content": "UNIT_ID: H101\n\nUNIT_TEXT:\nGeri getirme deneyinde bge-large-en-v1.5 modeli test edilmiştir ve bu modelin Hits@10 sonuçları reranker olmadan ve reranker ile ayrı ayrı raporlanmıştır.\n\nCANDIDATE_CLAIMS:\n\n[PC92]\nTYPE: finding\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Table 5'e göre, bge-reranker-large ile kullanıldığında voyage-02 embedding modeli 0.7467 Hits@10 ve 0.586 MRR@10 performans göstererek tablodaki en yüksek sonuçları elde etmiştir.\nQUOTE: | voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |\nSOURCE_CONTEXT:\n[p7-b1; page=7; kind=table]\nTable 5: Retrieval performance of different embedding models.\n\n| Embedding                  |   Without Reranker - MRR@10 |   Without Reranker - MAP@10 |   Without Reranker - Hits@10 |   Without Reranker - Hits@4 |   With bge-reranker-large - MRR@10 |   With bge-reranker-large - MAP@10 |   With bge-reranker-large - Hits@10 |   With bge-reranker-large - Hits@4 |\n|----------------------------|-----------------------------|-----------------------------|------------------------------|-----------------------------|------------------------------------|------------------------------------|-------------------------------------|------------------------------------|\n| text-embedding-ada-002     |                      0.4203 |                      0.3431 |                       0.6381 |                       0.504 |                             0.5477 |                             0.4625 |                              0.7059 |                             0.6169 |\n| text-search-ada-query-001  |                      0.4203 |                      0.3431 |                       0.6399 |                      0.5031 |                             0.5483 |                             0.4625 |                              0.7064 |                             0.6174 |\n| llm-embedder               |                      0.2558 |                      0.1725 |                       0.4499 |                      0.3189 |                              0.425 |                             0.3059 |                              0.5478 |                             0.4756 |\n| bge-large-en-v1.5          |                      0.4298 |                      0.3423 |                       0.6718 |                      0.5221 |                              0.563 |                             0.4759 |                              0.7183 |                             0.6364 |\n| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |\n| intfloat/e5-base-v2        |                      0.1843 |                      0.1161 |                       0.3556 |                      0.2334 |                             0.3237 |                             0.2165 |                              0.4176 |                             0.3716 |\n| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |\n| hkunlp/instructor-large    |                      0.3458 |                       0.265 |                       0.5717 |                      0.4229 |                             0.5115 |                             0.4118 |                               0.659 |                             0.5775 |\n\n[PC77]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Geri getirme performansını incelemek amacıyla bge-reranker-large kullanılan bir Reranker modülü dahil edilmiştir.\nQUOTE: Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023).\nSOURCE_CONTEXT:\n[p6-b5; page=6; kind=paragraph]\nExperiment Setup: We implement an RAG system using the LlamaIndex framework (Liu, 2022). We partition the documents in the MultiHop-RAG knowledge base into chunks, each consisting of 256 tokens. We then convert the chunks using an embedding model and save the embeddings into a vector database. Similarly, in the retrieval step, we convert a query using the same embedding model and retrieve the top-K most relevant chunks that have the highest cosine similarity with the query embedding. In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023). NULL queries are excluded in this experiment because there is no matching evidence to the query. Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023). After retrieving 20 related chunks using the embedding model, we further select the top-K chunks using the Reranker.\n\n[PC79]\nTYPE: finding\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Although Rerank improves retrieval relevance, the highest Hits@10 score is 0.7467 and Hits@4 drops to 0.6625, indicating significant gaps in retrieving relevant evidence for multi-hop queries.\nQUOTE: While Rerank can effectively improve retrieval relevance, the highest Hits@10 is only 0.7467 when the Reranker technique is used. Moreover, the drop in the highest Hits@4 to 0.6625 is worrisome.\nSOURCE_CONTEXT:\n[p6-b7; page=6; kind=paragraph]\nExperiment Result: Table 5 shows the retrieval result of using different embedding models. It shows that there is still a significant gap in retrieving relevant evidence for the multi-hop queries. While Rerank can effectively improve retrieval relevance, the highest Hits@10 is only 0.7467 when the Reranker technique is used. Moreover, the drop in the highest Hits@4 to 0.6625 is worrisome. In practical RAG systems, the underlying LLM often has a context window limit. As a result, the number of retrieved chunks is usually restricted to a small number. The low values of the retrieval metrics highlight the challenges in retrieving relevant pieces of evidence for multi-hop queries when using direct similarity matching between the multihop query and text chunks.\n\n[PC81]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Birinci deneysel ayarlamada, iyileştirilmiş metinlerin dil modeli beslemesi için Table 5'te gösterildiği gibi en iyi performans gösteren arama modeli olan voyage-02 ile bge-reranker-large birleşimi kullanılmıştır.\nQUOTE: In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM.\nSOURCE_CONTEXT:\n[p6-b9; page=6; kind=paragraph]\nThe underlying LLMs play a crucial role in generating responses in an RAG system. In this experiment, we evaluate the quality of generated responses under two different settings. In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM. In the second setting, we use the ground-truth evidence associated with each query as the retrieved text for the LLM. This setting represents a ceiling performance for testing the LLM's response capabilities, as it utilizes the actual evidences.\n\n[PC93]\nTYPE: finding\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: jina-embeddings-v2-base-en, hem reranker kullanıldığında hem de kullanılmadığında diğer değerlendirilen embedding modellerine kıyasla (MRR@10 için 0.0621-0.1412 aralığında) en düşük retrieval performansını sergilemiştir.\nQUOTE: | jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |\nSOURCE_CONTEXT:\n[p7-b1; page=7; kind=table]\nTable 5: Retrieval performance of different embedding models.\n\n| Embedding                  |   Without Reranker - MRR@10 |   Without Reranker - MAP@10 |   Without Reranker - Hits@10 |   Without Reranker - Hits@4 |   With bge-reranker-large - MRR@10 |   With bge-reranker-large - MAP@10 |   With bge-reranker-large - Hits@10 |   With bge-reranker-large - Hits@4 |\n|----------------------------|-----------------------------|-----------------------------|------------------------------|-----------------------------|------------------------------------|------------------------------------|-------------------------------------|------------------------------------|\n| text-embedding-ada-002     |                      0.4203 |                      0.3431 |                       0.6381 |                       0.504 |                             0.5477 |                             0.4625 |                              0.7059 |                             0.6169 |\n| text-search-ada-query-001  |                      0.4203 |                      0.3431 |                       0.6399 |                      0.5031 |                             0.5483 |                             0.4625 |                              0.7064 |                             0.6174 |\n| llm-embedder               |                      0.2558 |                      0.1725 |                       0.4499 |                      0.3189 |                              0.425 |                             0.3059 |                              0.5478 |                             0.4756 |\n| bge-large-en-v1.5          |                      0.4298 |                      0.3423 |                       0.6718 |                      0.5221 |                              0.563 |                             0.4759 |                              0.7183 |                             0.6364 |\n| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |\n| intfloat/e5-base-v2        |                      0.1843 |                      0.1161 |                       0.3556 |                      0.2334 |                             0.3237 |                             0.2165 |                              0.4176 |                             0.3716 |\n| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |\n| hkunlp/instructor-large    |                      0.3458 |                       0.265 |                       0.5717 |                      0.4229 |                             0.5115 |                             0.4118 |                               0.659 |                             0.5775 |"
+            }
+          ],
+          "messages_sha256": "9a4c87ae5507cdc9e8ee7340a56f92997156e3d3b74ec1d22a22c1eb4290e839",
+          "system_prompt_sha256": "55884fdf7e5090f3ebe308237abbf626aceaa79f3e401e45e2e961276c422805"
+        },
+        "Hybrid": {
+          "candidate_ids": [
+            "PC92",
+            "PC77",
+            "PC84",
+            "PC75",
+            "PC79"
+          ],
+          "candidates": [
+            {
+              "id": "PC92",
+              "type": "finding",
+              "text": "Table 5'e göre, bge-reranker-large ile kullanıldığında voyage-02 embedding modeli 0.7467 Hits@10 ve 0.586 MRR@10 performans göstererek tablodaki en yüksek sonuçları elde etmiştir.",
+              "evidence": [
+                {
+                  "block_id": "p7-b1",
+                  "page": 7,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.2 Generation-related Task"
+                  ],
+                  "quote": "| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 2471,
+                  "quote_end": 2771,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "results"
+            },
+            {
+              "id": "PC77",
+              "type": "method",
+              "text": "Geri getirme performansını incelemek amacıyla bge-reranker-large kullanılan bir Reranker modülü dahil edilmiştir.",
+              "evidence": [
+                {
+                  "block_id": "p6-b5",
+                  "page": 6,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.1 Retrieval-related Task"
+                  ],
+                  "quote": "Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023).",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 951,
+                  "quote_end": 1082,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC84",
+              "type": "method",
+              "text": "MultiHop-RAG setindeki tüm sorgular bu deneyde test edilir.",
+              "evidence": [
+                {
+                  "block_id": "p6-b10",
+                  "page": 6,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.2 Generation-related Task"
+                  ],
+                  "quote": "All queries in MultiHop-RAG are tested in the experiment.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 138,
+                  "quote_end": 195,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC75",
+              "type": "method",
+              "text": "Deneyde, OpenAI ada-embeddings, voyage-02 3, llm-embedder, bge-large-en-v1.5, jina-embeddings-v2-base-en, e5-base-v2 ve instructor-large dahil çeşitli embedding modelleri test edilmiştir.",
+              "evidence": [
+                {
+                  "block_id": "p6-b5",
+                  "page": 6,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.1 Retrieval-related Task"
+                  ],
+                  "quote": "In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023).",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 489,
+                  "quote_end": 853,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC79",
+              "type": "finding",
+              "text": "Although Rerank improves retrieval relevance, the highest Hits@10 score is 0.7467 and Hits@4 drops to 0.6625, indicating significant gaps in retrieving relevant evidence for multi-hop queries.",
+              "evidence": [
+                {
+                  "block_id": "p6-b7",
+                  "page": 6,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.1 Retrieval-related Task"
+                  ],
+                  "quote": "While Rerank can effectively improve retrieval relevance, the highest Hits@10 is only 0.7467 when the Reranker technique is used. Moreover, the drop in the highest Hits@4 to 0.6625 is worrisome.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 197,
+                  "quote_end": 391,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "results"
+            }
+          ],
+          "source_context": {
+            "PC92": "[p7-b1; page=7; kind=table]\nTable 5: Retrieval performance of different embedding models.\n\n| Embedding                  |   Without Reranker - MRR@10 |   Without Reranker - MAP@10 |   Without Reranker - Hits@10 |   Without Reranker - Hits@4 |   With bge-reranker-large - MRR@10 |   With bge-reranker-large - MAP@10 |   With bge-reranker-large - Hits@10 |   With bge-reranker-large - Hits@4 |\n|----------------------------|-----------------------------|-----------------------------|------------------------------|-----------------------------|------------------------------------|------------------------------------|-------------------------------------|------------------------------------|\n| text-embedding-ada-002     |                      0.4203 |                      0.3431 |                       0.6381 |                       0.504 |                             0.5477 |                             0.4625 |                              0.7059 |                             0.6169 |\n| text-search-ada-query-001  |                      0.4203 |                      0.3431 |                       0.6399 |                      0.5031 |                             0.5483 |                             0.4625 |                              0.7064 |                             0.6174 |\n| llm-embedder               |                      0.2558 |                      0.1725 |                       0.4499 |                      0.3189 |                              0.425 |                             0.3059 |                              0.5478 |                             0.4756 |\n| bge-large-en-v1.5          |                      0.4298 |                      0.3423 |                       0.6718 |                      0.5221 |                              0.563 |                             0.4759 |                              0.7183 |                             0.6364 |\n| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |\n| intfloat/e5-base-v2        |                      0.1843 |                      0.1161 |                       0.3556 |                      0.2334 |                             0.3237 |                             0.2165 |                              0.4176 |                             0.3716 |\n| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |\n| hkunlp/instructor-large    |                      0.3458 |                       0.265 |                       0.5717 |                      0.4229 |                             0.5115 |                             0.4118 |                               0.659 |                             0.5775 |",
+            "PC77": "[p6-b5; page=6; kind=paragraph]\nExperiment Setup: We implement an RAG system using the LlamaIndex framework (Liu, 2022). We partition the documents in the MultiHop-RAG knowledge base into chunks, each consisting of 256 tokens. We then convert the chunks using an embedding model and save the embeddings into a vector database. Similarly, in the retrieval step, we convert a query using the same embedding model and retrieve the top-K most relevant chunks that have the highest cosine similarity with the query embedding. In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023). NULL queries are excluded in this experiment because there is no matching evidence to the query. Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023). After retrieving 20 related chunks using the embedding model, we further select the top-K chunks using the Reranker.",
+            "PC84": "[p6-b10; page=6; kind=paragraph]\nExperiment Setup: In the first experiment, we retrieve top-6 chunks so that the total length of the retrieved text does not exceed 2,048. All queries in MultiHop-RAG are tested in the experiment. In the second experiment, since the null queries do not have associated evidence, we exclude this type of query in the experiment. For the LLMs used in the experiment, we consider state-of-theart commercial models, including GPT-4 (OpenAI, 2023), GPT-3.5, Claude-2 (Anthropic, 2023), and Google-PaLM (Google, 2023). We obtain answers using the provided API of the respective models. We also assess some open-source models, including Mixtral-8x7b-instruct (Jiang et al., 2024) and Llama-2-70b-chat-hf (Touvron et al., 2023).",
+            "PC75": "[p6-b5; page=6; kind=paragraph]\nExperiment Setup: We implement an RAG system using the LlamaIndex framework (Liu, 2022). We partition the documents in the MultiHop-RAG knowledge base into chunks, each consisting of 256 tokens. We then convert the chunks using an embedding model and save the embeddings into a vector database. Similarly, in the retrieval step, we convert a query using the same embedding model and retrieve the top-K most relevant chunks that have the highest cosine similarity with the query embedding. In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023). NULL queries are excluded in this experiment because there is no matching evidence to the query. Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023). After retrieving 20 related chunks using the embedding model, we further select the top-K chunks using the Reranker.",
+            "PC79": "[p6-b7; page=6; kind=paragraph]\nExperiment Result: Table 5 shows the retrieval result of using different embedding models. It shows that there is still a significant gap in retrieving relevant evidence for the multi-hop queries. While Rerank can effectively improve retrieval relevance, the highest Hits@10 is only 0.7467 when the Reranker technique is used. Moreover, the drop in the highest Hits@4 to 0.6625 is worrisome. In practical RAG systems, the underlying LLM often has a context window limit. As a result, the number of retrieved chunks is usually restricted to a small number. The low values of the retrieval metrics highlight the challenges in retrieving relevant pieces of evidence for multi-hop queries when using direct similarity matching between the multihop query and text chunks."
+          },
+          "source_block_ids": [
+            "p6-b5",
+            "p6-b7",
+            "p6-b10",
+            "p7-b1"
+          ],
+          "messages": [
+            {
+              "role": "system",
+              "content": "Proje hipotezini verilen makale claim'leriyle karşılaştır. relation alanında supports, contradicts, mixed veya not_addressed kullan. mixed için hem destekleyen hem çelişen kanıt göster.\n\nYalnızca bir JSON nesnesi döndür. Alanları:\n- unit_id: Verilen proje biriminin ID'si.\n- relation: Bu birim türü için izin verilen etiketlerden biri.\n- rationale: Kararın kısa gerekçesi. Alıntı ekleme.\n- setting_match: same, different veya unclear.\n- supporting_claim_ids: Kararda dayandığın aday claim ID'lerinin listesi.\n\nÖnemli koşullar kaynakta doğrulandığında same, açık bir fark varsa\ndifferent, eşleşme için gereken bilgi eksikse unclear kullan.\nBir koşulun belirsizliği tek başına hipotezi çürütmez.\n\nYokluk etiketlerini verilen aday kümesiyle sınırlı bir ön değerlendirme\nolarak kullan. Gerekçede bu kapsamı açıkça belirt."
+            },
+            {
+              "role": "user",
+              "content": "UNIT_ID: H101\n\nUNIT_TEXT:\nGeri getirme deneyinde bge-large-en-v1.5 modeli test edilmiştir ve bu modelin Hits@10 sonuçları reranker olmadan ve reranker ile ayrı ayrı raporlanmıştır.\n\nCANDIDATE_CLAIMS:\n\n[PC92]\nTYPE: finding\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Table 5'e göre, bge-reranker-large ile kullanıldığında voyage-02 embedding modeli 0.7467 Hits@10 ve 0.586 MRR@10 performans göstererek tablodaki en yüksek sonuçları elde etmiştir.\nQUOTE: | voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |\nSOURCE_CONTEXT:\n[p7-b1; page=7; kind=table]\nTable 5: Retrieval performance of different embedding models.\n\n| Embedding                  |   Without Reranker - MRR@10 |   Without Reranker - MAP@10 |   Without Reranker - Hits@10 |   Without Reranker - Hits@4 |   With bge-reranker-large - MRR@10 |   With bge-reranker-large - MAP@10 |   With bge-reranker-large - Hits@10 |   With bge-reranker-large - Hits@4 |\n|----------------------------|-----------------------------|-----------------------------|------------------------------|-----------------------------|------------------------------------|------------------------------------|-------------------------------------|------------------------------------|\n| text-embedding-ada-002     |                      0.4203 |                      0.3431 |                       0.6381 |                       0.504 |                             0.5477 |                             0.4625 |                              0.7059 |                             0.6169 |\n| text-search-ada-query-001  |                      0.4203 |                      0.3431 |                       0.6399 |                      0.5031 |                             0.5483 |                             0.4625 |                              0.7064 |                             0.6174 |\n| llm-embedder               |                      0.2558 |                      0.1725 |                       0.4499 |                      0.3189 |                              0.425 |                             0.3059 |                              0.5478 |                             0.4756 |\n| bge-large-en-v1.5          |                      0.4298 |                      0.3423 |                       0.6718 |                      0.5221 |                              0.563 |                             0.4759 |                              0.7183 |                             0.6364 |\n| jina-embeddings-v2-base-en |                      0.0621 |                       0.031 |                       0.1479 |                      0.0802 |                             0.1412 |                             0.0772 |                              0.1909 |                             0.1639 |\n| intfloat/e5-base-v2        |                      0.1843 |                      0.1161 |                       0.3556 |                      0.2334 |                             0.3237 |                             0.2165 |                              0.4176 |                             0.3716 |\n| voyage-02                  |                      0.3934 |                      0.3143 |                       0.6506 |                      0.4619 |                              0.586 |                             0.4795 |                              0.7467 |                             0.6625 |\n| hkunlp/instructor-large    |                      0.3458 |                       0.265 |                       0.5717 |                      0.4229 |                             0.5115 |                             0.4118 |                               0.659 |                             0.5775 |\n\n[PC77]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Geri getirme performansını incelemek amacıyla bge-reranker-large kullanılan bir Reranker modülü dahil edilmiştir.\nQUOTE: Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023).\nSOURCE_CONTEXT:\n[p6-b5; page=6; kind=paragraph]\nExperiment Setup: We implement an RAG system using the LlamaIndex framework (Liu, 2022). We partition the documents in the MultiHop-RAG knowledge base into chunks, each consisting of 256 tokens. We then convert the chunks using an embedding model and save the embeddings into a vector database. Similarly, in the retrieval step, we convert a query using the same embedding model and retrieve the top-K most relevant chunks that have the highest cosine similarity with the query embedding. In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023). NULL queries are excluded in this experiment because there is no matching evidence to the query. Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023). After retrieving 20 related chunks using the embedding model, we further select the top-K chunks using the Reranker.\n\n[PC84]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: MultiHop-RAG setindeki tüm sorgular bu deneyde test edilir.\nQUOTE: All queries in MultiHop-RAG are tested in the experiment.\nSOURCE_CONTEXT:\n[p6-b10; page=6; kind=paragraph]\nExperiment Setup: In the first experiment, we retrieve top-6 chunks so that the total length of the retrieved text does not exceed 2,048. All queries in MultiHop-RAG are tested in the experiment. In the second experiment, since the null queries do not have associated evidence, we exclude this type of query in the experiment. For the LLMs used in the experiment, we consider state-of-theart commercial models, including GPT-4 (OpenAI, 2023), GPT-3.5, Claude-2 (Anthropic, 2023), and Google-PaLM (Google, 2023). We obtain answers using the provided API of the respective models. We also assess some open-source models, including Mixtral-8x7b-instruct (Jiang et al., 2024) and Llama-2-70b-chat-hf (Touvron et al., 2023).\n\n[PC75]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Deneyde, OpenAI ada-embeddings, voyage-02 3, llm-embedder, bge-large-en-v1.5, jina-embeddings-v2-base-en, e5-base-v2 ve instructor-large dahil çeşitli embedding modelleri test edilmiştir.\nQUOTE: In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023).\nSOURCE_CONTEXT:\n[p6-b5; page=6; kind=paragraph]\nExperiment Setup: We implement an RAG system using the LlamaIndex framework (Liu, 2022). We partition the documents in the MultiHop-RAG knowledge base into chunks, each consisting of 256 tokens. We then convert the chunks using an embedding model and save the embeddings into a vector database. Similarly, in the retrieval step, we convert a query using the same embedding model and retrieve the top-K most relevant chunks that have the highest cosine similarity with the query embedding. In this experiment, we test a variety set of embedding models, including the ada-embeddings by OpenAI (text-embedding-ada-002, text-search-adaquery-001), voyage-02 3 , llm-embedder (Zhang et al., 2023), bge-large-en-v1.5 (Xiao et al., 2023), jina-embeddings-v2-base-en (Günther et al., 2023), e5-base-v2 (Wang et al., 2022), and instructor-large (Su et al., 2023). NULL queries are excluded in this experiment because there is no matching evidence to the query. Additionally, we also include a Reranker module to examine the retrieval performance, using bge-reranker-large (Xiao et al., 2023). After retrieving 20 related chunks using the embedding model, we further select the top-K chunks using the Reranker.\n\n[PC79]\nTYPE: finding\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Although Rerank improves retrieval relevance, the highest Hits@10 score is 0.7467 and Hits@4 drops to 0.6625, indicating significant gaps in retrieving relevant evidence for multi-hop queries.\nQUOTE: While Rerank can effectively improve retrieval relevance, the highest Hits@10 is only 0.7467 when the Reranker technique is used. Moreover, the drop in the highest Hits@4 to 0.6625 is worrisome.\nSOURCE_CONTEXT:\n[p6-b7; page=6; kind=paragraph]\nExperiment Result: Table 5 shows the retrieval result of using different embedding models. It shows that there is still a significant gap in retrieving relevant evidence for the multi-hop queries. While Rerank can effectively improve retrieval relevance, the highest Hits@10 is only 0.7467 when the Reranker technique is used. Moreover, the drop in the highest Hits@4 to 0.6625 is worrisome. In practical RAG systems, the underlying LLM often has a context window limit. As a result, the number of retrieved chunks is usually restricted to a small number. The low values of the retrieval metrics highlight the challenges in retrieving relevant pieces of evidence for multi-hop queries when using direct similarity matching between the multihop query and text chunks."
+            }
+          ],
+          "messages_sha256": "614c0597e966c70c417a96fe4eebbaebb8ebd745d6e8dd3481a9fc752a22678b",
+          "system_prompt_sha256": "55884fdf7e5090f3ebe308237abbf626aceaa79f3e401e45e2e961276c422805"
+        }
+      }
+    },
+    {
+      "case_id": "D03",
+      "query": "Haberlerin dil modellerinin eğitiminde görülmüş olma ihtimalini azaltmak için hangi tarih aralığı seçildi ve bu seçimin gerekçesi nedir?",
+      "gold": [
+        "PC43",
+        "PC44"
+      ],
+      "rankings": {
+        "Dense": [
+          "PC44",
+          "PC46",
+          "PC43",
+          "PC47",
+          "PC106"
+        ],
+        "Hybrid": [
+          "PC46",
+          "PC82",
+          "PC101",
+          "PC81",
+          "PC61"
+        ]
+      },
+      "recall_at_5": {
+        "Dense": 1.0,
+        "Hybrid": 0.0
+      },
+      "delta": -1.0,
+      "selection_reason": "largest_loss",
+      "comparator_unit": {
+        "id": "H103",
+        "type": "hypothesis",
+        "text": "Haberlerin dil modellerinin eğitiminde görülmüş olma ihtimalini azaltmak amacıyla bilgi tabanındaki haberler 26 Eylül 2023 ile 26 Aralık 2023 arasından seçilmiştir.",
+        "span": null,
+        "origin": "inferred"
+      },
+      "arms": {
+        "Dense": {
+          "candidate_ids": [
+            "PC44",
+            "PC46",
+            "PC43",
+            "PC47",
+            "PC106"
+          ],
+          "candidates": [
+            {
+              "id": "PC44",
+              "type": "method",
+              "text": "The chosen date range is intended to exceed the knowledge cutoff of LLMs like ChatGPT and LLaMA and to reduce the likelihood that the models were exposed to these articles during training.",
+              "evidence": [
+                {
+                  "block_id": "p4-b5",
+                  "page": 4,
+                  "section_path": [
+                    "3 A Benchmarking Dataset: MultiHop-RAG",
+                    "3.1 MultiHop-RAG Construction"
+                  ],
+                  "quote": "This timeframe extends beyond the knowledge cutoff of some widely-used LLMs, including ChatGPT and LLaMA, as of the time of writing. This selection also helps in teasing out the possibility of the underlying LLM having been exposed to these news articles.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 532,
+                  "quote_end": 787,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC46",
+              "type": "method",
+              "text": "Her makale için, eğitilmiş bir dil modeli kullanılarak gerçek veya kanaat cümleleri çıkarılmıştır.",
+              "evidence": [
+                {
+                  "block_id": "p4-b7",
+                  "page": 4,
+                  "section_path": [
+                    "3 A Benchmarking Dataset: MultiHop-RAG",
+                    "3.1 MultiHop-RAG Construction"
+                  ],
+                  "quote": "For each article, we extract factual or opinion sentences using a trained language model 2 .",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 29,
+                  "quote_end": 121,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC43",
+              "type": "method",
+              "text": "To simulate real-world RAG scenarios involving data distinct from LLM training sets, the authors selected news articles from September 26, 2023, to December 26, 2023.",
+              "evidence": [
+                {
+                  "block_id": "p4-b5",
+                  "page": 4,
+                  "section_path": [
+                    "3 A Benchmarking Dataset: MultiHop-RAG",
+                    "3.1 MultiHop-RAG Construction"
+                  ],
+                  "quote": "To mimic real-world RAG scenarios, where the knowledge base data, such as an enterprise's internal data, may differ from the LLMs' training data, we select news articles published from September 26, 2023, to December 26, 2023.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 305,
+                  "quote_end": 531,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC47",
+              "type": "method",
+              "text": "Diğer haber makaleleriyle örtüşen anahtar kelimelere sahip kanıtları içeren haber makaleleri dışında hiçbir haber makalesi seçilmemiştir.",
+              "evidence": [
+                {
+                  "block_id": "p4-b7",
+                  "page": 4,
+                  "section_path": [
+                    "3 A Benchmarking Dataset: MultiHop-RAG",
+                    "3.1 MultiHop-RAG Construction"
+                  ],
+                  "quote": "We retain only those news articles containing evidence that may have overlapping keywords with other news articles.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 206,
+                  "quote_end": 321,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC106",
+              "type": "background",
+              "text": "HotpotQA, MultiRC ve 2WikiMultiHopQA gibi veri setlerinin birincil veri kaynağı olan Wikipedia, mevcut LLM'lerin çoğunun eğitim verisiyle önemli ölçüde örtüşmektedir.",
+              "evidence": [
+                {
+                  "block_id": "p8-b4",
+                  "page": 8,
+                  "section_path": [
+                    "5 Related Work"
+                  ],
+                  "quote": "Additionally, their primary data sources Wikipedia, significantly overlap with the training data of most existing LLMs.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 551,
+                  "quote_end": 670,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "background",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "other"
+            }
+          ],
+          "source_context": {
+            "PC44": "[p4-b5; page=4; kind=paragraph]\nStep 1: Dataset Collection. We download a news dataset using the mediastack API 1 , a REST API interface delivering worldwide news data. The news data source comprises various English-language websites covering a range of news categories: entertainment, business, sports, technology, health, and science. To mimic real-world RAG scenarios, where the knowledge base data, such as an enterprise's internal data, may differ from the LLMs' training data, we select news articles published from September 26, 2023, to December 26, 2023. This timeframe extends beyond the knowledge cutoff of some widely-used LLMs, including ChatGPT and LLaMA, as of the time of writing. This selection also helps in teasing out the possibility of the underlying LLM having been exposed to these news articles. We only keep articles with a token length greater than or equal to 1,024. Every news article is paired with metadata, including the title, publish date, author, category, URL, and news source.",
+            "PC46": "[p4-b7; page=4; kind=paragraph]\nStep 2: Evidence Extraction. For each article, we extract factual or opinion sentences using a trained language model 2 . These factual sentences are later used as evidence for answering multi-hop queries. We retain only those news articles containing evidence that may have overlapping keywords with other news articles. This allows us to later create multi-hop queries where the answer's evidences are drawn from multiple sources.",
+            "PC43": "[p4-b5; page=4; kind=paragraph]\nStep 1: Dataset Collection. We download a news dataset using the mediastack API 1 , a REST API interface delivering worldwide news data. The news data source comprises various English-language websites covering a range of news categories: entertainment, business, sports, technology, health, and science. To mimic real-world RAG scenarios, where the knowledge base data, such as an enterprise's internal data, may differ from the LLMs' training data, we select news articles published from September 26, 2023, to December 26, 2023. This timeframe extends beyond the knowledge cutoff of some widely-used LLMs, including ChatGPT and LLaMA, as of the time of writing. This selection also helps in teasing out the possibility of the underlying LLM having been exposed to these news articles. We only keep articles with a token length greater than or equal to 1,024. Every news article is paired with metadata, including the title, publish date, author, category, URL, and news source.",
+            "PC47": "[p4-b7; page=4; kind=paragraph]\nStep 2: Evidence Extraction. For each article, we extract factual or opinion sentences using a trained language model 2 . These factual sentences are later used as evidence for answering multi-hop queries. We retain only those news articles containing evidence that may have overlapping keywords with other news articles. This allows us to later create multi-hop queries where the answer's evidences are drawn from multiple sources.",
+            "PC106": "[p8-b4; page=8; kind=paragraph]\nMulti-document QA datasets: Questionanswering (QA) is a fundamental task in NLP, and several popular benchmarks, such as HotpotQA (Yang et al., 2018), MultiRC (Khashabi et al., 2018), and 2WikiMultiHopQA (Ho et al., 2020), aim to achieve QA from multiple sources of documents. This task is similar to our multi-hop query RAG task, as both involve reasoning from multiple sources of information. However, these datasets primarily focus on assessing a model's reasoning skills, and they do not emphasize the retrieval of evidence from a knowledge base. Additionally, their primary data sources Wikipedia, significantly overlap with the training data of most existing LLMs. If we use these sources for benchmarking RAG systems, there is a potential concern that LLM responses might rely on training knowledge rather than reasoning from the retrieved knowledge base."
+          },
+          "source_block_ids": [
+            "p4-b5",
+            "p4-b7",
+            "p8-b4"
+          ],
+          "messages": [
+            {
+              "role": "system",
+              "content": "Proje hipotezini verilen makale claim'leriyle karşılaştır. relation alanında supports, contradicts, mixed veya not_addressed kullan. mixed için hem destekleyen hem çelişen kanıt göster.\n\nYalnızca bir JSON nesnesi döndür. Alanları:\n- unit_id: Verilen proje biriminin ID'si.\n- relation: Bu birim türü için izin verilen etiketlerden biri.\n- rationale: Kararın kısa gerekçesi. Alıntı ekleme.\n- setting_match: same, different veya unclear.\n- supporting_claim_ids: Kararda dayandığın aday claim ID'lerinin listesi.\n\nÖnemli koşullar kaynakta doğrulandığında same, açık bir fark varsa\ndifferent, eşleşme için gereken bilgi eksikse unclear kullan.\nBir koşulun belirsizliği tek başına hipotezi çürütmez.\n\nYokluk etiketlerini verilen aday kümesiyle sınırlı bir ön değerlendirme\nolarak kullan. Gerekçede bu kapsamı açıkça belirt."
+            },
+            {
+              "role": "user",
+              "content": "UNIT_ID: H103\n\nUNIT_TEXT:\nHaberlerin dil modellerinin eğitiminde görülmüş olma ihtimalini azaltmak amacıyla bilgi tabanındaki haberler 26 Eylül 2023 ile 26 Aralık 2023 arasından seçilmiştir.\n\nCANDIDATE_CLAIMS:\n\n[PC44]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: The chosen date range is intended to exceed the knowledge cutoff of LLMs like ChatGPT and LLaMA and to reduce the likelihood that the models were exposed to these articles during training.\nQUOTE: This timeframe extends beyond the knowledge cutoff of some widely-used LLMs, including ChatGPT and LLaMA, as of the time of writing. This selection also helps in teasing out the possibility of the underlying LLM having been exposed to these news articles.\nSOURCE_CONTEXT:\n[p4-b5; page=4; kind=paragraph]\nStep 1: Dataset Collection. We download a news dataset using the mediastack API 1 , a REST API interface delivering worldwide news data. The news data source comprises various English-language websites covering a range of news categories: entertainment, business, sports, technology, health, and science. To mimic real-world RAG scenarios, where the knowledge base data, such as an enterprise's internal data, may differ from the LLMs' training data, we select news articles published from September 26, 2023, to December 26, 2023. This timeframe extends beyond the knowledge cutoff of some widely-used LLMs, including ChatGPT and LLaMA, as of the time of writing. This selection also helps in teasing out the possibility of the underlying LLM having been exposed to these news articles. We only keep articles with a token length greater than or equal to 1,024. Every news article is paired with metadata, including the title, publish date, author, category, URL, and news source.\n\n[PC46]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Her makale için, eğitilmiş bir dil modeli kullanılarak gerçek veya kanaat cümleleri çıkarılmıştır.\nQUOTE: For each article, we extract factual or opinion sentences using a trained language model 2 .\nSOURCE_CONTEXT:\n[p4-b7; page=4; kind=paragraph]\nStep 2: Evidence Extraction. For each article, we extract factual or opinion sentences using a trained language model 2 . These factual sentences are later used as evidence for answering multi-hop queries. We retain only those news articles containing evidence that may have overlapping keywords with other news articles. This allows us to later create multi-hop queries where the answer's evidences are drawn from multiple sources.\n\n[PC43]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: To simulate real-world RAG scenarios involving data distinct from LLM training sets, the authors selected news articles from September 26, 2023, to December 26, 2023.\nQUOTE: To mimic real-world RAG scenarios, where the knowledge base data, such as an enterprise's internal data, may differ from the LLMs' training data, we select news articles published from September 26, 2023, to December 26, 2023.\nSOURCE_CONTEXT:\n[p4-b5; page=4; kind=paragraph]\nStep 1: Dataset Collection. We download a news dataset using the mediastack API 1 , a REST API interface delivering worldwide news data. The news data source comprises various English-language websites covering a range of news categories: entertainment, business, sports, technology, health, and science. To mimic real-world RAG scenarios, where the knowledge base data, such as an enterprise's internal data, may differ from the LLMs' training data, we select news articles published from September 26, 2023, to December 26, 2023. This timeframe extends beyond the knowledge cutoff of some widely-used LLMs, including ChatGPT and LLaMA, as of the time of writing. This selection also helps in teasing out the possibility of the underlying LLM having been exposed to these news articles. We only keep articles with a token length greater than or equal to 1,024. Every news article is paired with metadata, including the title, publish date, author, category, URL, and news source.\n\n[PC47]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Diğer haber makaleleriyle örtüşen anahtar kelimelere sahip kanıtları içeren haber makaleleri dışında hiçbir haber makalesi seçilmemiştir.\nQUOTE: We retain only those news articles containing evidence that may have overlapping keywords with other news articles.\nSOURCE_CONTEXT:\n[p4-b7; page=4; kind=paragraph]\nStep 2: Evidence Extraction. For each article, we extract factual or opinion sentences using a trained language model 2 . These factual sentences are later used as evidence for answering multi-hop queries. We retain only those news articles containing evidence that may have overlapping keywords with other news articles. This allows us to later create multi-hop queries where the answer's evidences are drawn from multiple sources.\n\n[PC106]\nTYPE: background\nATTRIBUTION: background\nCERTAINTY: asserted\nCLAIM: HotpotQA, MultiRC ve 2WikiMultiHopQA gibi veri setlerinin birincil veri kaynağı olan Wikipedia, mevcut LLM'lerin çoğunun eğitim verisiyle önemli ölçüde örtüşmektedir.\nQUOTE: Additionally, their primary data sources Wikipedia, significantly overlap with the training data of most existing LLMs.\nSOURCE_CONTEXT:\n[p8-b4; page=8; kind=paragraph]\nMulti-document QA datasets: Questionanswering (QA) is a fundamental task in NLP, and several popular benchmarks, such as HotpotQA (Yang et al., 2018), MultiRC (Khashabi et al., 2018), and 2WikiMultiHopQA (Ho et al., 2020), aim to achieve QA from multiple sources of documents. This task is similar to our multi-hop query RAG task, as both involve reasoning from multiple sources of information. However, these datasets primarily focus on assessing a model's reasoning skills, and they do not emphasize the retrieval of evidence from a knowledge base. Additionally, their primary data sources Wikipedia, significantly overlap with the training data of most existing LLMs. If we use these sources for benchmarking RAG systems, there is a potential concern that LLM responses might rely on training knowledge rather than reasoning from the retrieved knowledge base."
+            }
+          ],
+          "messages_sha256": "6cb82b218a42932d489a8380796143b4060208c8a5bc9681d1138722a1d1c611",
+          "system_prompt_sha256": "55884fdf7e5090f3ebe308237abbf626aceaa79f3e401e45e2e961276c422805"
+        },
+        "Hybrid": {
+          "candidate_ids": [
+            "PC46",
+            "PC82",
+            "PC101",
+            "PC81",
+            "PC61"
+          ],
+          "candidates": [
+            {
+              "id": "PC46",
+              "type": "method",
+              "text": "Her makale için, eğitilmiş bir dil modeli kullanılarak gerçek veya kanaat cümleleri çıkarılmıştır.",
+              "evidence": [
+                {
+                  "block_id": "p4-b7",
+                  "page": 4,
+                  "section_path": [
+                    "3 A Benchmarking Dataset: MultiHop-RAG",
+                    "3.1 MultiHop-RAG Construction"
+                  ],
+                  "quote": "For each article, we extract factual or opinion sentences using a trained language model 2 .",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 29,
+                  "quote_end": 121,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC82",
+              "type": "method",
+              "text": "İkinci deneysel ayarlamada, her sorgu ile ilişkili altın standart (ground-truth) kanıtlar dil modeli için alınan metin olarak kullanılarak, gerçek kanıtların kullanılması nedeniyle dil modelinin yanıt yeteneklerini test etmek için bir tavan performans (ceiling performance) oluşturulmuştur.",
+              "evidence": [
+                {
+                  "block_id": "p6-b9",
+                  "page": 6,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.2 Generation-related Task"
+                  ],
+                  "quote": "In the second setting, we use the ground-truth evidence associated with each query as the retrieved text for the LLM. This setting represents a ceiling performance for testing the LLM's response capabilities, as it utilizes the actual evidences.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 376,
+                  "quote_end": 621,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC101",
+              "type": "contribution",
+              "text": "Bu deney, özellikle açık kaynaklı olan büyük dil modellerinin (LLM) çok adımlı (multi-hop) sorgular için muhakeme yeteneklerinde iyileştirme yapılması gerektiğini göstermektedir.",
+              "evidence": [
+                {
+                  "block_id": "p7-b5",
+                  "page": 7,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.2 Generation-related Task"
+                  ],
+                  "quote": "Taken together, this experiment demonstrates that there is still room for improvement in the reasoning capabilities of LLMs, particularly those that are open-source, for multi-hop queries.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 892,
+                  "quote_end": 1080,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "results"
+            },
+            {
+              "id": "PC81",
+              "type": "method",
+              "text": "Birinci deneysel ayarlamada, iyileştirilmiş metinlerin dil modeli beslemesi için Table 5'te gösterildiği gibi en iyi performans gösteren arama modeli olan voyage-02 ile bge-reranker-large birleşimi kullanılmıştır.",
+              "evidence": [
+                {
+                  "block_id": "p6-b9",
+                  "page": 6,
+                  "section_path": [
+                    "4 Benchmarking RAG system using MultiHop-RAG",
+                    "4.2 Generation-related Task"
+                  ],
+                  "quote": "In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 179,
+                  "quote_end": 375,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            },
+            {
+              "id": "PC61",
+              "type": "method",
+              "text": "Null query'lerin oluşturulması için mevcut köprü varlıkları (bridgeentities) içinde bulunmayan varlıklar kullanılarak çok adımlı sorgular üretilmiş ve karmaşıklığı artırmak amacıyla kurgusal haber kaynağı meta verileri eklenmiştir; bu sorguların yanıtı \"yetersiz bilgi\" olmalıdır.",
+              "evidence": [
+                {
+                  "block_id": "p5-b4",
+                  "page": 5,
+                  "section_path": [
+                    "3 A Benchmarking Dataset: MultiHop-RAG",
+                    "3.1 MultiHop-RAG Construction"
+                  ],
+                  "quote": "Null query is a query whose answer cannot be derived from the retrieved set. To create null queries, we generate multi-hop queries using entities that do not exist in the existing bridgeentities. To add complexity, we also include fictional news source metadata when formulating these questions, ensuring that the questions do not reference any contextually relevant content from the knowledge base. The answer to the null query should be \"insufficient information\" or similar.",
+                  "quote_verified": true,
+                  "match_type": "exact",
+                  "match_score": 1.0,
+                  "quote_start": 12,
+                  "quote_end": 489,
+                  "claim_id": null,
+                  "attribution": null
+                }
+              ],
+              "attribution": "own_result",
+              "cited_refs": [],
+              "certainty": "asserted",
+              "conditions": null,
+              "section_role": "method"
+            }
+          ],
+          "source_context": {
+            "PC46": "[p4-b7; page=4; kind=paragraph]\nStep 2: Evidence Extraction. For each article, we extract factual or opinion sentences using a trained language model 2 . These factual sentences are later used as evidence for answering multi-hop queries. We retain only those news articles containing evidence that may have overlapping keywords with other news articles. This allows us to later create multi-hop queries where the answer's evidences are drawn from multiple sources.",
+            "PC82": "[p6-b9; page=6; kind=paragraph]\nThe underlying LLMs play a crucial role in generating responses in an RAG system. In this experiment, we evaluate the quality of generated responses under two different settings. In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM. In the second setting, we use the ground-truth evidence associated with each query as the retrieved text for the LLM. This setting represents a ceiling performance for testing the LLM's response capabilities, as it utilizes the actual evidences.",
+            "PC101": "[p7-b5; page=7; kind=paragraph]\nFigure 3 shows the detailed results of different query types for GPT-4 and Mixtral-8x7B-instruct. Both models show relatively high robustness on null queries, meaning they are generally good at determining when a query cannot be answered based on the retrieved text. This is encouraging because one benefit of RAG is to mitigating the LLM hallucination issue by augmenting LLM with retrieval knowledge. However, Mixtral-8x7B model performs significantly worse than the GPT-4 in comparison and temporal queries. Upon reviewing the incorrect responses, we find that Mixtral-8x7B fails to accurately handle logical negation, leading to misinterpretation of statements and thus a low performance in the comparison queries. In addition, Mixtral-8x7B often fails to correctly identify the chronological order of events, which is crucial for answering temporal queries where timing is a key factor. Taken together, this experiment demonstrates that there is still room for improvement in the reasoning capabilities of LLMs, particularly those that are open-source, for multi-hop queries.",
+            "PC81": "[p6-b9; page=6; kind=paragraph]\nThe underlying LLMs play a crucial role in generating responses in an RAG system. In this experiment, we evaluate the quality of generated responses under two different settings. In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM. In the second setting, we use the ground-truth evidence associated with each query as the retrieved text for the LLM. This setting represents a ceiling performance for testing the LLM's response capabilities, as it utilizes the actual evidences.",
+            "PC61": "[p5-b4; page=5; kind=paragraph]\nNull Query: Null query is a query whose answer cannot be derived from the retrieved set. To create null queries, we generate multi-hop queries using entities that do not exist in the existing bridgeentities. To add complexity, we also include fictional news source metadata when formulating these questions, ensuring that the questions do not reference any contextually relevant content from the knowledge base. The answer to the null query should be \"insufficient information\" or similar."
+          },
+          "source_block_ids": [
+            "p4-b7",
+            "p5-b4",
+            "p6-b9",
+            "p7-b5"
+          ],
+          "messages": [
+            {
+              "role": "system",
+              "content": "Proje hipotezini verilen makale claim'leriyle karşılaştır. relation alanında supports, contradicts, mixed veya not_addressed kullan. mixed için hem destekleyen hem çelişen kanıt göster.\n\nYalnızca bir JSON nesnesi döndür. Alanları:\n- unit_id: Verilen proje biriminin ID'si.\n- relation: Bu birim türü için izin verilen etiketlerden biri.\n- rationale: Kararın kısa gerekçesi. Alıntı ekleme.\n- setting_match: same, different veya unclear.\n- supporting_claim_ids: Kararda dayandığın aday claim ID'lerinin listesi.\n\nÖnemli koşullar kaynakta doğrulandığında same, açık bir fark varsa\ndifferent, eşleşme için gereken bilgi eksikse unclear kullan.\nBir koşulun belirsizliği tek başına hipotezi çürütmez.\n\nYokluk etiketlerini verilen aday kümesiyle sınırlı bir ön değerlendirme\nolarak kullan. Gerekçede bu kapsamı açıkça belirt."
+            },
+            {
+              "role": "user",
+              "content": "UNIT_ID: H103\n\nUNIT_TEXT:\nHaberlerin dil modellerinin eğitiminde görülmüş olma ihtimalini azaltmak amacıyla bilgi tabanındaki haberler 26 Eylül 2023 ile 26 Aralık 2023 arasından seçilmiştir.\n\nCANDIDATE_CLAIMS:\n\n[PC46]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Her makale için, eğitilmiş bir dil modeli kullanılarak gerçek veya kanaat cümleleri çıkarılmıştır.\nQUOTE: For each article, we extract factual or opinion sentences using a trained language model 2 .\nSOURCE_CONTEXT:\n[p4-b7; page=4; kind=paragraph]\nStep 2: Evidence Extraction. For each article, we extract factual or opinion sentences using a trained language model 2 . These factual sentences are later used as evidence for answering multi-hop queries. We retain only those news articles containing evidence that may have overlapping keywords with other news articles. This allows us to later create multi-hop queries where the answer's evidences are drawn from multiple sources.\n\n[PC82]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: İkinci deneysel ayarlamada, her sorgu ile ilişkili altın standart (ground-truth) kanıtlar dil modeli için alınan metin olarak kullanılarak, gerçek kanıtların kullanılması nedeniyle dil modelinin yanıt yeteneklerini test etmek için bir tavan performans (ceiling performance) oluşturulmuştur.\nQUOTE: In the second setting, we use the ground-truth evidence associated with each query as the retrieved text for the LLM. This setting represents a ceiling performance for testing the LLM's response capabilities, as it utilizes the actual evidences.\nSOURCE_CONTEXT:\n[p6-b9; page=6; kind=paragraph]\nThe underlying LLMs play a crucial role in generating responses in an RAG system. In this experiment, we evaluate the quality of generated responses under two different settings. In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM. In the second setting, we use the ground-truth evidence associated with each query as the retrieved text for the LLM. This setting represents a ceiling performance for testing the LLM's response capabilities, as it utilizes the actual evidences.\n\n[PC101]\nTYPE: contribution\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Bu deney, özellikle açık kaynaklı olan büyük dil modellerinin (LLM) çok adımlı (multi-hop) sorgular için muhakeme yeteneklerinde iyileştirme yapılması gerektiğini göstermektedir.\nQUOTE: Taken together, this experiment demonstrates that there is still room for improvement in the reasoning capabilities of LLMs, particularly those that are open-source, for multi-hop queries.\nSOURCE_CONTEXT:\n[p7-b5; page=7; kind=paragraph]\nFigure 3 shows the detailed results of different query types for GPT-4 and Mixtral-8x7B-instruct. Both models show relatively high robustness on null queries, meaning they are generally good at determining when a query cannot be answered based on the retrieved text. This is encouraging because one benefit of RAG is to mitigating the LLM hallucination issue by augmenting LLM with retrieval knowledge. However, Mixtral-8x7B model performs significantly worse than the GPT-4 in comparison and temporal queries. Upon reviewing the incorrect responses, we find that Mixtral-8x7B fails to accurately handle logical negation, leading to misinterpretation of statements and thus a low performance in the comparison queries. In addition, Mixtral-8x7B often fails to correctly identify the chronological order of events, which is crucial for answering temporal queries where timing is a key factor. Taken together, this experiment demonstrates that there is still room for improvement in the reasoning capabilities of LLMs, particularly those that are open-source, for multi-hop queries.\n\n[PC81]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Birinci deneysel ayarlamada, iyileştirilmiş metinlerin dil modeli beslemesi için Table 5'te gösterildiği gibi en iyi performans gösteren arama modeli olan voyage-02 ile bge-reranker-large birleşimi kullanılmıştır.\nQUOTE: In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM.\nSOURCE_CONTEXT:\n[p6-b9; page=6; kind=paragraph]\nThe underlying LLMs play a crucial role in generating responses in an RAG system. In this experiment, we evaluate the quality of generated responses under two different settings. In the first setting, we employ the best-performing retrieval model, namely voyage-02 with bge-reranker-large, as indicated in Table 5, to retrieve the top-K texts and then feed them into the LLM. In the second setting, we use the ground-truth evidence associated with each query as the retrieved text for the LLM. This setting represents a ceiling performance for testing the LLM's response capabilities, as it utilizes the actual evidences.\n\n[PC61]\nTYPE: method\nATTRIBUTION: own_result\nCERTAINTY: asserted\nCLAIM: Null query'lerin oluşturulması için mevcut köprü varlıkları (bridgeentities) içinde bulunmayan varlıklar kullanılarak çok adımlı sorgular üretilmiş ve karmaşıklığı artırmak amacıyla kurgusal haber kaynağı meta verileri eklenmiştir; bu sorguların yanıtı \"yetersiz bilgi\" olmalıdır.\nQUOTE: Null query is a query whose answer cannot be derived from the retrieved set. To create null queries, we generate multi-hop queries using entities that do not exist in the existing bridgeentities. To add complexity, we also include fictional news source metadata when formulating these questions, ensuring that the questions do not reference any contextually relevant content from the knowledge base. The answer to the null query should be \"insufficient information\" or similar.\nSOURCE_CONTEXT:\n[p5-b4; page=5; kind=paragraph]\nNull Query: Null query is a query whose answer cannot be derived from the retrieved set. To create null queries, we generate multi-hop queries using entities that do not exist in the existing bridgeentities. To add complexity, we also include fictional news source metadata when formulating these questions, ensuring that the questions do not reference any contextually relevant content from the knowledge base. The answer to the null query should be \"insufficient information\" or similar."
+            }
+          ],
+          "messages_sha256": "18c583e7a760e317e86cdfe643f1fa027d8d13d332c4cb2746c04afacfc0a37b",
+          "system_prompt_sha256": "55884fdf7e5090f3ebe308237abbf626aceaa79f3e401e45e2e961276c422805"
+        }
+      }
+    }
+  ]
+}
